@@ -500,11 +500,12 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   of two, so its text lines up with the link text instead of one border width above it. The lift
   needs the old details layout, so it was probed outside the harness. `nav-dropdown-block-details`,
   on the same six pages: 2.1.1's `display: inline` split the details around its block summary, and
-  Firefox 143 and later placed the open list against an empty fragment of it; femto makes the
-  details a block, so only its own display, size and origins change in the harness, and in Firefox
-  (and Safari, per picocss/pico#671) `nav-dropdown-open-list-placement` records the open lists of
-  `classes-dropdown-open.html` lining up under their summaries (fixtures: its two `dir="rtl"` nav
-  lists and the left-aligned nav list below them). Safari reports the insets of a relatively
+  Firefox 143 and later and Chrome 159 placed the open list against an empty fragment of it; femto
+  makes the details a block, so only its own display, size and origins change in the harness, and
+  `nav-dropdown-open-list-placement`, which lists no browsers, records the open lists of
+  `classes-dropdown-open.html` lining up under their summaries wherever 2.1.1 misplaces them:
+  Firefox 143 and later, Chrome 159 and, per picocss/pico#671, Safari (fixtures: its two
+  `dir="rtl"` nav lists and the left-aligned nav list below them). Safari reports the insets of a relatively
   positioned inline box as `auto` and those of a block as `0px`, so in Safari
   `nav-dropdown-block-details-safari-insets` records the nav dropdowns' insets changing, though
   nothing moves. `dropdown-lone-label-fills-row`, limited to
@@ -1071,6 +1072,13 @@ and `safari.py` passed: light OS 2,145 cells (7,195 states), 0 unregistered, 0 h
 1,016 s; selftest all pass; dark OS 2,145 cells (5,423 states), 0 unregistered, 0 harness errors,
 769 s. `selftest --browsers chrome,firefox` passed all 24 controls, and the `compare` rows gave
 the results in the table above.
+
+On 2026-11-26, `full --browsers chrome,firefox` with Chrome Beta 159.0.8154.33 and Firefox 161.0
+failed only on `classes-dropdown-open.html` in Chrome: 18 cells (the default preset and the three
+options) with 10,472 unregistered records, all on the open nav lists that
+`nav-dropdown-open-list-placement` registered for Firefox and Safari. Chrome 159 places 2.1.1's
+lists as Firefox does, so the entry now lists no browsers, and the run then passed: 4,290 cells
+(18,002 states), 0 unregistered, 0 harness errors, 588 s. Safari was not run.
 
 `coverage --css /css/femto.css --entry default` reports 691 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
