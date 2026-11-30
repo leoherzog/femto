@@ -2,6 +2,12 @@
 
 All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS 2.1.1, so the entry of its first release, [3.0.0-alpha.1](#300-alpha1-2026-11-13), lists how that release differs from Pico 2.1.1, and later entries add what has changed since.
 
+## Unreleased
+
+### Fixed
+
+- In Firefox, a closed `role="button"` summary no longer shows a thin line in its text color beside its chevron at some root font sizes, such as the 131.25% femto sets from 1536px up. The chevron's box was 1rem wide and as tall as the button's line, so its quarter turn put its long edges between device pixels, and Firefox drew a sliver of the mask's fill along one of them. The box is now 1rem square, centered on the line by its block margins (0.25rem each at the default line height), so the chevron and the summary keep their size and place.
+
 ## 3.0.0-beta.1 (2026-11-26)
 
 ### Changed

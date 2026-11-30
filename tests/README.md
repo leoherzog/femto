@@ -662,7 +662,12 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   change. `forced-color-adjust` is `none`, then `preserve-parent-color`, so Chrome reports the
   second and Firefox, which lacks it, the first; the harness does not emulate forced colors, so the
   icons' visibility there was checked outside it. A summary with `data-tooltip`, in an accordion or
-  a dropdown, gets no mask and shows the tooltip caret. `summary-tooltip-caret-box`: 2.1.1 left the
+  a dropdown, gets no mask and shows the tooltip caret. `accordion-button-chevron-square-box`, on
+  the `::after` of every `role=button` accordion summary: 2.1.1's chevron box is 1rem wide and one
+  line tall, and turning it a quarter turn put its long edges between device pixels at some root
+  sizes, where Firefox drew a line of the mask's fill beside the chevron; femto keeps the box 1rem
+  square with block margins that make up the line, so only its height, margins and origins change.
+  `summary-tooltip-caret-box`: 2.1.1 left the
   chevron's 1rem box, margin and open rotation on that caret, so its border sat inside the bubble
   over the text; femto sizes and places it as on any element (fixture: the open accordion of
   `components-tooltip.html`).

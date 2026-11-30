@@ -256,6 +256,19 @@
     "notes": "Seen in run fixes-full-1 (Chrome 158, Firefox 161) in Firefox on the pseudo-elements of chevron-mask. Forced colors were checked with standalone Selenium pages in Firefox with browser.display.document_color_use=2 and black-on-white and white-on-black colors: every chevron is visible, a role=button summary's in its forced text color."
   },
   {
+    "id": "accordion-button-chevron-square-box",
+    "module": "components/accordion",
+    "kind": "style",
+    "selector": "details:not(.dropdown) > summary[role=button]:not([data-tooltip])",
+    "pseudo": "::after",
+    "property": "/^(height|block-size|margin-(top|bottom|block-start|block-end)|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "category": "natural-fix",
+    "reason": "2.1.1 sizes the chevron of a role=button summary 1rem wide and one line, 1.5rem, tall, so it floats level with the label, and turns it a quarter turn while the accordion is closed. Turning a box that is taller than it is wide moves its long edges by a quarter rem, which falls between device pixels at some root sizes, such as the 21px that femto's 131.25% sets from 1536px up. 2.1.1's chevron is a background image with no fill, so nothing showed there, but femto draws the chevron as a mask over a currentColor fill (chevron-mask, chevron-fill-text-color), and Firefox drew a one-pixel line of that fill along the box's edge, beside the chevron, outside the mask. femto keeps the box 1rem square and gives it block margins of half the rest of the line, 0.25rem at the default line height, so its margin box, the summary's height and the chevron's center are unchanged, and a quarter turn leaves its edges where they were. The dropdown's rule sets its own height and resets the block margins, so a role=button dropdown keeps its chevron box.",
+    "notes": "Seen in run 20261130-102808-fast (fast --modules components/accordion,components/dropdown; Chrome and Firefox on macOS) on every role=button accordion summary of components-accordion.html and kitchen-sink.html, in every state: height and block-size 24px to 16px at 390 and 30px to 20px at 1280, the four block margin longhands 0px to 4px and 5px, and transform-origin and perspective-origin 8px 12px to 8px 8px and 10px 15px to 10px 10px. No other computed value differs, so the summaries and everything after them keep their size and place, and classes-dropdown.html, classes-dropdown-open.html and components-tooltip.html gain no difference. The line was reported in Zen Browser (Firefox) at 1536px and wider, inside an inline-flex role=button summary, and went away when the 1.5rem height was removed in its developer tools; headless Firefox, which renders in software, drew no line before or after."
+  },
+  {
     "id": "accordion-chevron-float-inline-end",
     "module": "components/accordion",
     "kind": "style",

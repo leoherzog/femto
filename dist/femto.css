@@ -1667,7 +1667,7 @@ details summary[role=button] {
   text-align: start;
 }
 details summary[role=button]:where(:not([data-tooltip]))::after {
-  height: calc(1rem * var(--femto-line-height, 1.5));
+  margin-block: calc(0.5rem * (var(--femto-line-height, 1.5) - 1));
 }
 details summary[role=button]:not(.outline, [data-tooltip])::after {
   background-color: currentColor;
@@ -1727,6 +1727,7 @@ details.dropdown > a::after {
   display: block;
   width: 1rem;
   height: calc(1rem * var(--femto-line-height, 1.5));
+  margin-block: 0;
   margin-inline-start: 0.25rem;
   float: inline-end;
   transform: rotate(0deg) translateX(0.2rem);
