@@ -1080,6 +1080,17 @@ options) with 10,472 unregistered records, all on the open nav lists that
 lists as Firefox does, so the entry now lists no browsers, and the run then passed: 4,290 cells
 (18,002 states), 0 unregistered, 0 harness errors, 588 s. Safari was not run.
 
+On 2026-12-04, with the square `role=button` chevron box (`accordion-button-chevron-square-box`)
+and the Chrome 159 entry above, the whole matrix ran on macOS 27.2.1 with Selenium 4.52.0. `full
+--browsers chrome,firefox` with Chrome Beta 160.0.8195.7 and Firefox 162.0 (geckodriver 0.37.1)
+passed: 4,290 cells (18,002 states), 0 unregistered, 0 harness errors, 587 s, and `selftest
+--browsers chrome,firefox` passed all 24 controls. `safari.py` with Safari 27.2 (safaridriver
+22625.2.8.11.9) passed: light OS 2,145 cells (7,231 states), 0 unregistered, 0 harness errors,
+1,034 s; selftest all pass; dark OS 2,145 cells (5,447 states), 0 unregistered, 0 harness errors,
+782 s. These are the first Safari passes since 2026-11-11. Firefox had a downloaded update waiting
+and installed it when `rig` first started it, then restarted, which ended the WebDriver session;
+the next `rig` passed in all three browsers. The `compare` and `coverage` rows were not rerun.
+
 `coverage --css /css/femto.css --entry default` reports 691 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
 Known limits). The other three are the `[type=submit]`, `[type=reset]` and `[type=button]` forms
