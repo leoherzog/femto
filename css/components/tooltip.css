@@ -3,7 +3,8 @@
  * by default or where data-placement (top, bottom, left, right) puts it, on hover and focus.
  * On devices with a fine pointer that can hover, the bubble and caret slide in. The bubble's text has
  * empty alternative text, so it adds nothing to the element's accessible name, which the element
- * needs of its own.
+ * needs of its own. Browsers that cannot read alternative text in content, below femto's minimum
+ * versions, keep the plain attr() declared before it, as in 2.1.1, and add the text to the name.
  */
 [data-tooltip] {
   position: relative;
@@ -29,6 +30,7 @@
   transform: translate(-50%, -0.25rem);
   border-radius: var(--femto-border-radius);
   background: var(--femto-tooltip-background-color);
+  content: attr(data-tooltip);
   content: attr(data-tooltip) / "";
   color: var(--femto-tooltip-color);
   font-style: normal;

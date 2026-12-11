@@ -2,6 +2,12 @@
 
 All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS 2.1.1, so the entry of its first release, [3.0.0-alpha.1](#300-alpha1-2026-11-13), lists how that release differs from Pico 2.1.1, and later entries add what has changed since.
 
+## Unreleased
+
+### Fixed
+
+- Tooltips show in browsers that cannot read alternative text in `content`, such as Firefox before 128 and Safari before 17.4, all below femto's minimum versions. The bubble's only `content` was `attr(data-tooltip) / ""`, which those browsers drop as invalid, so no element showed a tooltip there. A plain `content: attr(data-tooltip)` now comes before it, as in Pico 2.1.1, so those browsers show the bubble and, as in 2.1.1, count its text in the element's accessible name. Browsers from femto's minimum versions up read the second declaration, so nothing changes in them.
+
 ## 3.0.0-beta.2 (2026-12-05)
 
 ### Fixed
