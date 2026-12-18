@@ -2074,6 +2074,18 @@ dialog > article > header :is(a, button)[rel=prev] {
   padding: 0;
   float: inline-end;
 }
+dialog > article > header:has(> :is(.close, :is(a, button)[rel=prev])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+dialog > article > header:has(> :is(.close, :is(a, button)[rel=prev])) > * {
+  grid-column: 1;
+}
+dialog > article > header > :is(.close, :is(a, button)[rel=prev]) {
+  grid-row: 1;
+  grid-column: 2;
+}
 dialog > article > footer {
   text-align: end;
 }

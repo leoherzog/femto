@@ -7,6 +7,7 @@ All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS
 ### Fixed
 
 - A `<button type="submit">`, or an `<input>` of type submit, reset or button, in a modal's `<footer>` sits in the row of buttons at the footer's end, instead of filling the card's width on a line of its own. The footer lines its buttons up at the end and resets their bottom margins, but these buttons kept the full width forms give them, so a Cancel and Save pair broke onto two lines.
+- A modal header's close button is centered on the title beside it. It was floated, which puts it at the top of the title's line, so it sat 4.5px high beside a `<p><strong>` title and 10px high beside an `<h2>`. A header whose child is the close button is now a grid with the title first and the button in its own column, centered on the first row, at the end in left-to-right text and at the start in right-to-left text. The title and anything else in the header now end at the button's spacing instead of running under it.
 
 ## 3.0.0 (2026-12-18)
 

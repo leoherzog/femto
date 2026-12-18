@@ -1,8 +1,10 @@
 /*
  * Modal: <dialog> as a full-viewport overlay holding an <article> card, its close control
  * (.close or a[rel=prev], button[rel=prev]) and footer buttons, which share one row at the inline
- * end, submit and reset buttons included. The modal-is-open, modal-is-opening and modal-is-closing
- * classes on <html> lock scrolling and run the opening and closing animations.
+ * end, submit and reset buttons included. A header whose child is the close control is a grid
+ * that centers it on the header's first item, whatever that title's line height. The
+ * modal-is-open, modal-is-opening and modal-is-closing classes on <html> lock scrolling and run
+ * the opening and closing animations.
  */
 :root,
 :host {
@@ -57,6 +59,18 @@ dialog > article > header .close, dialog > article > header :is(a, button)[rel=p
   margin-inline-start: var(--femto-spacing);
   padding: 0;
   float: inline-end;
+}
+dialog > article > header:has(> :is(.close, :is(a, button)[rel=prev])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+dialog > article > header:has(> :is(.close, :is(a, button)[rel=prev])) > * {
+  grid-column: 1;
+}
+dialog > article > header > :is(.close, :is(a, button)[rel=prev]) {
+  grid-row: 1;
+  grid-column: 2;
 }
 dialog > article > footer {
   text-align: end;

@@ -112,5 +112,44 @@
     "category": "natural-fix",
     "reason": "2.1.1 leaves a modal's scrolling free to chain to the page. On a page that does not add the modal-is-open class, which locks the page's scrolling, scrolling a modal card past its end scrolled the page behind the modal, and so did scrolling over the overlay of a dialog opened with showModal(). femto sets overscroll-behavior: contain on dialog and on dialog > article, so a card that has reached its end no longer scrolls the page. Browsers that also contain a scroll container with nothing to scroll (Chrome 144 and later, Firefox 150 and later) stop there as well when the pointer is over a short card or over the overlay of a dialog opened with showModal(). A dialog opened with the open attribute keeps the browser's overflow: visible, so it is not a scroll container: scrolling over its overlay still scrolls the page, as in 2.1.1. Pages that set modal-is-open behave as before.",
     "notes": "Seen on every dialog and dialog > article of classes-modal.html, components-modal.html (including the dialog in a shadow root), components-modal-show.html, kitchen-sink.html, tokens-base.html, tokens-breakpoints.html, tokens-schemes.html and utilities-reduce-motion.html, closed or open, in Chrome 158 and Firefox 161, every preset, leg, width, direction and state. Probed with a standalone Selenium page in Chrome 157: a 6000px page scrolled to 1000px, a dialog without modal-is-open whose card is scrolled to its end, and four 300px wheel steps. Over a long card at its end, 2.1.1 scrolls the page to 2200px and femto leaves it at 1000px, for showModal() and open-attribute dialogs, and the same over a short card with nothing to scroll. Over the overlay of a showModal() dialog, 2.1.1 scrolls the page to 3400px and femto leaves it at 1000px; over an open-attribute dialog's overlay both scroll it. Firefox 161 was not observed scrolling: in headless Firefox, WebDriver wheel and keyboard input ignore overscroll-behavior even on a plain scrollable div with contain, so only its computed values are confirmed. Safari was not run."
+  },
+  {
+    "id": "modal-header-close-grid",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article > header:has(> :is(.close, a[rel=prev], button[rel=prev]))",
+    "pseudo": "",
+    "property": "/^(display|align-items|grid-template-(columns|rows))$/",
+    "reference": "*",
+    "femto": "*",
+    "category": "natural-fix",
+    "reason": "2.1.1 floats a modal header's close control, and a float sits at the top of the line beside it, so the 1rem control was centered on its title only when the title's line was 1rem tall: it sat 4.5px high beside the documented <p><strong> title and 10px high beside an h2. A header whose child is the close control is now a grid with the title column first and the control in the second column of the first row, centered on that row, so it is centered on the title of any size and still moves to the start side in right-to-left text.",
+    "notes": "Fixture: every header of components-modal.html, components-modal-show.html and classes-modal.html, and of the closed dialogs in kitchen-sink.html, ltr and rtl. Measured in Chromium at 1280px against tests/reference/femto.css: every control's center moved from 10px above its h2's first line to 0.1px from it, header heights unchanged (68px, and 98px for the header with a subtitle), and the control on the left in rtl. Not yet run in the harness."
+  },
+  {
+    "id": "modal-header-close-cell",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article > header > :is(.close, a[rel=prev], button[rel=prev])",
+    "pseudo": "",
+    "property": "/^(grid-(row|column)-start|min-(width|height|inline-size|block-size)|float)$/",
+    "reference": "*",
+    "femto": "*",
+    "category": "natural-fix",
+    "reason": "The grid item side of modal-header-close-grid: the close control is placed in row 1, column 2, and as a grid item its minimum sizes compute to auto. Its float no longer applies; browsers that report it for a grid item report inline-end, as modal-close-float-inline-end registers.",
+    "notes": "Fixture: the header close controls of the pages listed in modal-header-close-grid. Seen in Chromium for grid-row-start, grid-column-start and the four minimum sizes; float is listed for browsers that compute it differently on grid items."
+  },
+  {
+    "id": "modal-header-title-column",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article > header:has(> :is(.close, a[rel=prev], button[rel=prev])) > :not(.close, a[rel=prev], button[rel=prev]), dialog > article > header:has(> :is(.close, a[rel=prev], button[rel=prev])) > :not(.close, a[rel=prev], button[rel=prev]) *",
+    "pseudo": "",
+    "property": "/^(grid-column-start|width|inline-size|min-(width|height|inline-size|block-size)|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "category": "natural-fix",
+    "reason": "The title side of modal-header-close-grid: the header's other children fill the first column, so they end at the close control's spacing instead of running under it, which narrows their width and moves the origins computed from it; as grid items their minimum sizes compute to auto.",
+    "notes": "Fixture: the h2 titles and the subtitle p of the pages listed in modal-header-close-grid, and the h3 titles of the closed dialogs in kitchen-sink.html, which change in grid-column-start only. At 1280px the title column is 620px where 2.1.1's block was 660px, and at 400px 304px where it was 336px."
   }
 ]

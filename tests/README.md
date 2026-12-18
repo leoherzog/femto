@@ -637,6 +637,13 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   browsers that contain scroll containers with nothing to scroll (Chrome 144 and Firefox 150 and
   later). The harness shows only the computed values; the scrolling was probed outside it in Chrome,
   since headless Firefox ignores `overscroll-behavior` for WebDriver input.
+  `modal-header-close-grid`, with `modal-header-close-cell` and `modal-header-title-column`: 2.1.1
+  floated a header's close control, which put it at the top of the title's line, 4.5px high beside
+  a `<p><strong>` title and 10px high beside an `h2`. A header whose child is the close control is
+  now a grid that centers the control on its first row, so the header changes in display and grid
+  tracks, the control and the title in grid placement, the title column ends at the control's
+  spacing, and the grid items' minimum sizes compute to `auto` (fixtures: every modal header of the
+  three modal pages in ltr and rtl, and the kitchen sink's closed dialogs).
 - `components-accordion.json`: `accordion-summary-flow-root`, on every summary. 2.1.1 floats the
   chevron at the end of the summary's last line but leaves the summary a list item, which does not
   contain floats, so a chevron that wraps below a full last line hung out of the summary, half
