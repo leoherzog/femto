@@ -2,7 +2,7 @@
 
 All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS 2.1.1, so the entry of its first prerelease, [3.0.0-alpha.1](#300-alpha1-2026-11-13), lists how that release differs from Pico 2.1.1, and later entries add what has changed since.
 
-## Unreleased
+## 3.0.0 (2026-12-18)
 
 The first stable release of femto 3. The one change since 3.0.0-beta.2 is the fix below. If you are coming from Pico CSS 2.1.1, read the [3.0.0-alpha.1](#300-alpha1-2026-11-13) entry, which lists how femto differs from it, and the tooltip change in [3.0.0-beta.1](#300-beta1-2026-11-26): a tooltip's text no longer names its element, so an icon-only button with `data-tooltip` needs `aria-label`.
 
