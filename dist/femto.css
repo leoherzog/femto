@@ -2082,6 +2082,7 @@ dialog > article > footer [role=button],
 dialog > article > footer [type=submit],
 dialog > article > footer [type=reset],
 dialog > article > footer [type=button] {
+  width: auto;
   margin-bottom: 0;
 }
 dialog > article > footer button:not(:first-of-type),

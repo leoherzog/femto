@@ -1,7 +1,8 @@
 /*
  * Modal: <dialog> as a full-viewport overlay holding an <article> card, its close control
- * (.close or a[rel=prev], button[rel=prev]) and footer buttons. The modal-is-open, modal-is-opening
- * and modal-is-closing classes on <html> lock scrolling and run the opening and closing animations.
+ * (.close or a[rel=prev], button[rel=prev]) and footer buttons, which share one row at the inline
+ * end, submit and reset buttons included. The modal-is-open, modal-is-opening and modal-is-closing
+ * classes on <html> lock scrolling and run the opening and closing animations.
  */
 :root,
 :host {
@@ -65,6 +66,7 @@ dialog > article > footer [role=button],
 dialog > article > footer [type=submit],
 dialog > article > footer [type=reset],
 dialog > article > footer [type=button] {
+  width: auto;
   margin-bottom: 0;
 }
 dialog > article > footer button:not(:first-of-type),
