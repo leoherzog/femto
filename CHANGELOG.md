@@ -1,12 +1,22 @@
 # Changelog
 
-All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS 2.1.1, so the entry of its first release, [3.0.0-alpha.1](#300-alpha1-2026-11-13), lists how that release differs from Pico 2.1.1, and later entries add what has changed since.
+All notable changes to femto are listed here. femto 3.0 is derived from Pico CSS 2.1.1, so the entry of its first prerelease, [3.0.0-alpha.1](#300-alpha1-2026-11-13), lists how that release differs from Pico 2.1.1, and later entries add what has changed since.
 
 ## Unreleased
+
+The first stable release of femto 3. The one change since 3.0.0-beta.2 is the fix below. If you are coming from Pico CSS 2.1.1, read the [3.0.0-alpha.1](#300-alpha1-2026-11-13) entry, which lists how femto differs from it, and the tooltip change in [3.0.0-beta.1](#300-beta1-2026-11-26): a tooltip's text no longer names its element, so an icon-only button with `data-tooltip` needs `aria-label`.
 
 ### Fixed
 
 - Tooltips show in browsers that cannot read alternative text in `content`, such as Firefox before 128 and Safari before 17.4, all below femto's minimum versions. The bubble's only `content` was `attr(data-tooltip) / ""`, which those browsers drop as invalid, so no element showed a tooltip there. A plain `content: attr(data-tooltip)` now comes before it, as in Pico 2.1.1, so those browsers show the bubble and, as in 2.1.1, count its text in the element's accessible name. Browsers from femto's minimum versions up read the second declaration, so nothing changes in them.
+
+### Known issues
+
+The first two are as in 3.0.0-alpha.1.
+
+- A bundler that rewrites CSS for browsers older than femto's minimums breaks `data-theme` on elements, and right-to-left mirroring on a `dir="rtl"` page whose `lang` is not a right-to-left language. Vite 8's default production build is one; the README's [npm](README.md#npm) section shows how to set its CSS targets, including `css.lightningcss.targets` where `css.transformer` is `"lightningcss"`.
+- An item of `role="group"` or `role="search"` rounds its corners and places its border overlap by its own text direction, not its group's. In a right-to-left group, an item laid out left to right, such as `type="tel"`, `dir="ltr"` or `dir="auto"` holding left-to-right text, keeps Pico 2.1.1's inside-out corners and overlap. In a left-to-right group, an item whose direction is right to left, `dir="rtl"` or `dir="auto"` once it holds Hebrew or Arabic text, now rounds its inner corners and squares its outer ones, where Pico 2.1.1 drew it like the other items.
+- `--femto-icon-chevron: none` or `--femto-icon-loading: none` paints the icon's box as a filled square instead of hiding the icon, since the icons are masks and `none` means no mask. Hide an icon with `display: none` on its pseudo-element, as the README's [Other changes](README.md#other-changes) describes.
 
 ## 3.0.0-beta.2 (2026-12-05)
 

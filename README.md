@@ -61,13 +61,27 @@ The [package](https://www.npmjs.com/package/@leoherzog/femto)'s main file is `di
 @import "@leoherzog/femto/css/themes/jade.css";
 ```
 
-A bundler that rewrites CSS for older browsers can break femto's color schemes. Vite 8's production build, for example, minifies CSS with Lightning CSS for browsers older than femto supports, and rewrites every `light-dark()` into variables that resolve once on `:root`, so `data-theme` on an element no longer changes its colors. Set the bundler's CSS targets to femto's [minimum versions](#browser-support), for example in `vite.config.js`:
+A bundler that rewrites CSS for older browsers can break femto's color schemes and its right-to-left mirroring. Vite 8's production build, for example, minifies CSS with Lightning CSS for browsers older than femto supports. It rewrites `light-dark()` into variables that resolve once on `:root`, so `data-theme` on an element no longer changes its colors. It also rewrites `:dir(rtl)` into a list of `:lang()` language codes, so a `dir="rtl"` page whose `lang` is not one of those languages loses what femto mirrors with `:dir()`: the icons of fields and selects, the dropdown's chevron and the direction of an indeterminate `<progress>`. Set the bundler's CSS targets to femto's [minimum versions](#browser-support), for example in `vite.config.js`:
 
 ```js
 export default { build: { cssTarget: ["chrome125", "edge125", "firefox128", "safari17.5", "ios17.5"] } };
 ```
 
 List `ios17.5` as well as `safari17.5`: without it, Lightning CSS drops `-webkit-text-size-adjust`, the only form iOS Safari reads. Vite does not accept a Samsung Internet target, and `chrome125` covers Samsung Internet 27, which is built on Chromium 125.
+
+With `css.transformer: "lightningcss"`, Vite also runs Lightning CSS over each CSS file before it minifies, in development too. That step ignores `build.cssTarget` and reads `css.lightningcss.targets`, whose default is also older than femto's minimum versions, so set both. `browserslistToTargets()` takes a [browserslist](https://github.com/browserslist/browserslist) result, here femto's own list, so install `browserslist` too:
+
+```js
+import browserslist from "browserslist";
+import { browserslistToTargets } from "lightningcss";
+
+const browsers = ["Chrome >= 125", "ChromeAndroid >= 125", "Edge >= 125", "Firefox >= 128", "FirefoxAndroid >= 128", "Safari >= 17.5", "iOS >= 17.5", "Samsung >= 27"];
+
+export default {
+  css: { transformer: "lightningcss", lightningcss: { targets: browserslistToTargets(browserslist(browsers)) } },
+  build: { cssTarget: ["chrome125", "edge125", "firefox128", "safari17.5", "ios17.5"] },
+};
+```
 
 ### Starter template
 
@@ -185,7 +199,7 @@ Load an option like a theme: right after femto, before your own stylesheets, and
 
 ## Color utilities
 
-`femto.colors.css` is a separate, standalone file that works with or without femto. It holds the palette as custom properties, `--femto-color-<color>-<shade>` for the 20 theme colors in shades from 50 to 950, and two kinds of utility class: `.femto-color-*` sets the text color, and `.femto-background-*` sets the background color with a readable text color. Each color also has an unshaded name for one of its shades, such as `--femto-color-jade` (jade-550) with `.femto-color-jade` and `.femto-background-jade`, and `--femto-color-light` and `--femto-color-dark` are the white and black text colors the background classes use.
+`femto.colors.css` is a separate, standalone file that works with or without femto. It holds the palette as custom properties, `--femto-color-<color>-<shade>` for the 20 theme colors in shades from 50 to 950, and two kinds of utility class: `.femto-color-*` sets the text color, and `.femto-background-*` sets the background color with white or black text. On 31 shades, such as azure-450, the text is white with a contrast below 4.5:1. Each color also has an unshaded name for one of its shades, such as `--femto-color-jade` (jade-550) with `.femto-color-jade` and `.femto-background-jade`, and `--femto-color-light` and `--femto-color-dark` are the white and black text colors the background classes use.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@leoherzog/femto@3/dist/femto.colors.min.css">
@@ -267,7 +281,7 @@ document.querySelector("my-widget").shadowRoot.adoptedStyleSheets = [sheet];
 
 ## Browser support
 
-femto targets Baseline Widely Available on its release date, which is no earlier than 2026-11-13, when `light-dark()` becomes Widely Available:
+femto targets Baseline Widely Available as of 2026-11-17, the day the last feature it relies on, `round()`, became Widely Available:
 
 | Browser | Minimum version |
 |---|---|
@@ -276,7 +290,7 @@ femto targets Baseline Widely Available on its release date, which is no earlier
 | Safari, macOS and iOS | 17.5 |
 | Samsung Internet | 27 |
 
-Each minimum version is at or above what Baseline Widely Available maps to on 2026-11-13, Safari 17.5 being the first Safari with `light-dark()`. A few features femto uses are missing or partial in some of them, and each is either covered by a vendor-prefixed form or ignored harmlessly. Safari 17.5 reads `backdrop-filter` and `user-select` only with their `-webkit-` prefix, and iOS Safari reads `text-size-adjust` only that way. Browsers that lack `resize`, `::selection`, the `ui-monospace` font, `forced-color-adjust`, `overscroll-behavior` or some `cursor` keywords ignore them, and `accent-color`, partial in some, has no visible effect on femto's own controls. femto also has vendor-only rules, such as `-webkit-tap-highlight-color` and the `::-webkit-` and `::-moz-` form control pseudo-elements, which other browsers ignore. One feature becomes Widely Available after femto's release: the tooltip's `content: attr(data-tooltip) / ""`, whose empty alternative text keeps the tooltip out of its element's accessible name, became Baseline on 2024-07-09 and is Widely Available on 2027-01-09. Every minimum version above supports it, and browsers that do not, such as Firefox before 128 and Safari before 17.4, read the plain `content: attr(data-tooltip)` before it, so they show the tooltip and count its text in the name. The parity tests run in recent Chrome, Firefox and Safari, not in these versions.
+Each minimum version is at or above what Baseline Widely Available maps to on that date, Safari 17.5 being the first Safari with `light-dark()`. A few features femto uses are missing or partial in some of them, and each is either covered by a vendor-prefixed form or ignored harmlessly. Safari 17.5 reads `backdrop-filter` and `user-select` only with their `-webkit-` prefix, and iOS Safari reads `text-size-adjust` only that way. Browsers that lack `resize`, `::selection`, the `ui-monospace` font, `forced-color-adjust`, `overscroll-behavior` or some `cursor` keywords ignore them, and `accent-color`, partial in some, has no visible effect on femto's own controls. femto also has vendor-only rules, such as `-webkit-tap-highlight-color` and the `::-webkit-` and `::-moz-` form control pseudo-elements, which other browsers ignore. One feature becomes Widely Available after that date: the tooltip's `content: attr(data-tooltip) / ""`, whose empty alternative text keeps the tooltip out of its element's accessible name, became Baseline on 2024-07-09 and is Widely Available on 2027-01-09. Every minimum version above supports it, and browsers that do not, such as Firefox before 128 and Safari before 17.4, read the plain `content: attr(data-tooltip)` before it, so they show the tooltip and count its text in the name. The parity tests run in recent Chrome, Firefox and Safari, not in these versions.
 
 `npm run lint` runs the `use-baseline` rule of @eslint/css over every file in `css/`, with the Baseline data of web-features 3.42.0 from October 2026. It checks property names, at-rule names, `@media` features, pseudo-classes and pseudo-elements, and the keywords, functions and units of ordinary declarations. It does not check custom property values, which is where `light-dark()` and the font stacks live, values nested inside other functions, the alternative text of `content`, vendor-prefixed names or browser versions. Its exceptions are listed and explained in `eslint.config.mjs`.
 
@@ -332,7 +346,17 @@ Replace `pico` with `femto` in class names and custom properties, in your HTML, 
 - Custom properties: `--pico-primary` becomes `--femto-primary`, and every other `--pico-` name likewise.
 - Color utility classes: `.pico-color-jade-500` becomes `.femto-color-jade-500`, and `.pico-background-*` becomes `.femto-background-*`.
 
-Change file paths, URLs and package names by the table above, not by find and replace: the one-file builds moved to `dist/`, and the packages have new names. Data attributes keep their names: `data-theme`, `data-tooltip` and `data-placement`.
+Change file paths, URLs and package names by the table above, not by find and replace: the one-file builds moved to `dist/`, and the packages have new names. Data attributes keep their names: `data-theme`, `data-tooltip` and `data-placement`. `data-tooltip` no longer names its element, though: see [Tooltips and accessible names](#tooltips-and-accessible-names).
+
+### Tooltips and accessible names
+
+This is a breaking change. A tooltip's text is no longer part of its element's accessible name: the bubble's `content` is `attr(data-tooltip) / ""`, whose empty alternative text keeps it out. In Pico 2.1.1 the text counted, so an element with no other name, such as an icon-only button, was named by its tooltip. With femto such an element has no name, which fails WCAG 4.1.2. Give it `aria-label` or text of its own:
+
+```html
+<button data-tooltip="Delete" aria-label="Delete">...</button>
+```
+
+Screen readers no longer read a tooltip's text on any element, so a hint that matters belongs in the page's text. In return, an element whose label matches its tooltip is no longer announced twice.
 
 ### Dropped builds
 
@@ -373,11 +397,12 @@ If your project still builds with Sass, `@use "pkg:@leoherzog/femto";` includes 
 
 ### Color scheme changes
 
-Color tokens are now declared once, and `data-theme` sets the scheme instead of redeclaring the color tokens (see [Color schemes](#color-schemes)). That changes five things:
+Color tokens are now declared once, and `data-theme` sets the scheme instead of redeclaring the color tokens (see [Color schemes](#color-schemes)). That changes six things:
 
 - `data-theme` on a button, heading or form field keeps that element's own colors in the chosen scheme. In Pico 2.1.1 such an element took the page's background and text colors: on a dark page, `<button data-theme="light">` was a white box that turned blue on hover.
 - `data-theme="dark"` on a web component's host makes its shadow root dark when the component loads femto there. When only the shadow root loaded Pico 2.1.1, it gave that shadow root no color tokens.
 - Custom color overrides work on plain `:root` and reach inside `data-theme` elements. Pico 2.1.1 ignored them in the light and automatic dark schemes, where its scheme selectors outranked `:root`, and inside every nested `data-theme` element, which redeclared the tokens. Likewise, your own rules that set `--femto-form-element-focus-color` on a checkbox or radio now take effect from specificity (0,1,1); Pico 2.1.1's scheme selectors outranked them below (0,2,1) or (0,3,1). To give a token a value per scheme, set its new `--femto-light-*` and `--femto-dark-*` pair on `:root`, such as `--femto-light-primary` and `--femto-dark-primary`. Only a token that femto or a theme gives a light and a dark value has a pair. For any other, such as `--femto-primary-background`, a pair name does nothing: set the token itself, with `light-dark()` for a value per scheme.
+- A rule of your own that redeclares color tokens for one scheme, under `[data-theme=light]`, `:root:not([data-theme=dark])` or `@media (prefers-color-scheme: dark)`, still applies once renamed, and its values now also reach every `data-theme` element inside, of either scheme. Move each value to its token's pair on `:root` instead, or to `light-dark()` on a token without one. A `:root:not([data-theme=dark])` rule also applied in automatic dark mode: to keep that, give the dark side its value too.
 - A `color-scheme` set on an element without `data-theme` now switches femto's colors in that subtree. `data-theme` remains the way to theme an element.
 - A script that reads a color token with `getPropertyValue()` gets `light-dark(...)` text for a token declared with `light-dark()` or set from one with `var()`, such as `--femto-primary` and `--femto-primary-hover-underline`, where Pico 2.1.1 gave a color. To get the color in effect, set the token on a property, such as `color: var(--femto-primary)`, and read that property's computed value.
 
@@ -391,9 +416,8 @@ Pico 2.1.1 supported every browser in browserslist's `defaults`, with prefixes a
 - Some rendering bugs of 2.1.1 are fixed, such as an indeterminate `<progress>` that looked complete in Firefox with reduced motion. The changelog lists them, most under Fixed in its [3.0.0-alpha.1 entry](CHANGELOG.md#300-alpha1-2026-11-13), which has the other differences from 2.1.1 under Changed, Added and Removed. Later entries add more.
 - The focus ring of `role="group"` and `role="search"` inside a `data-theme` element follows that element's scheme.
 - With `no-transitions.css`, `--femto-transition` is `0s` (2.1.1 kept `0.2s ease-in-out`), so your own rules that read it stop animating too, and the group focus ring no longer fades.
-- Screen readers no longer read a tooltip's text, which is not part of its element's accessible name. An element named only by its tooltip, such as an icon-only button, needs `aria-label` or text of its own, and a hint that matters belongs in the page's text.
 - One other new token: `--femto-grid-template-columns`, which `.grid` reads.
-- The accordion and dropdown chevrons and the loading spinner are CSS masks. On filled buttons they take the button's text color. Your own rules that set `background-image` on them no longer replace the icon, and a `filter` written to recolor Pico's image still applies on top of the new color, so remove both and set `mask` and `background-color` instead.
+- The accordion and dropdown chevrons and the loading spinner are CSS masks. On filled buttons they take the button's text color. Your own rules that set `background-image` on them no longer replace the icon, and a `filter` written to recolor Pico's image still applies on top of the new color, so remove both and set `mask` and `background-color` instead. `--femto-icon-chevron: none` or `--femto-icon-loading: none` no longer hides the icon: with no mask, its box is painted as a filled square. Hide it with `display: none` on the pseudo-element instead, in a rule after femto: `details summary::after` for an accordion's chevron, `details.dropdown > summary::after` for a dropdown's, and `[aria-busy=true]:not(input, select, textarea, html, form)::before` for the spinner, since the shorter `[aria-busy=true]::before` loses to femto's rule.
 - If you used a classless build, classes such as `.grid`, `.secondary`, `.dropdown` and `.striped` that it ignored are now styled.
 
 Every difference from Pico 2.1.1 that the parity tests found is registered, with its reason, in [tests/divergences/](tests/divergences/), and [CHANGELOG.md](CHANGELOG.md) lists the changes in each release.

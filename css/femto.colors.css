@@ -3,8 +3,8 @@
  * Copyright (c) 2019-2024 Pico, Copyright (c) 2026 Leo Herzog
  *
  * The static color palette: every palette token on :root, :host, then the femto-color-* (text color)
- * and femto-background-* (background color with a readable text color) utility classes. It loads on
- * its own, with or without femto.css.
+ * and femto-background-* (background color with white or black text; on 31 shades the white text
+ * has a contrast below 4.5:1) utility classes. It loads on its own, with or without femto.css.
  */
 :root,
 :host {

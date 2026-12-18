@@ -1,6 +1,6 @@
 // Lint for the hand-written CSS in css/. It only checks, never transforms.
-// Target: Baseline Widely Available on the release date, no earlier than 2026-11-13. use-baseline
-// approximates it with the Widely status in its bundled web-features 3.42.0 data (2026-10-09),
+// Target: Baseline Widely Available as of 2026-11-17, the day the last feature femto relies on,
+// round(), became Widely Available. use-baseline approximates it with the Widely status in its bundled web-features 3.42.0 data (2026-10-09),
 // and does not check custom property values or values nested inside functions.
 // Run: npx eslint css
 import { defineConfig } from "eslint/config";
@@ -37,7 +37,7 @@ export default defineConfig([
         {
           available: "widely",
 
-          // (b) Widely Available by the release date, but Newly Available in the bundled data,
+          // (b) Widely Available by 2026-11-17, but Newly Available in the bundled data,
           // whose stored status the rule compares. femto writes light-dark() only inside custom
           // properties and @supports conditions, and round() only inside calc(), which the rule
           // skips, so these entries only cover a future direct use.
