@@ -950,7 +950,7 @@ version in each run's rig line but does not flag a change. Counts measured on Ch
   iframe's own rule that its `prefers-color-scheme` follows the embedding element's used
   `color-scheme`, which is why the host leaves the iframe at `color-scheme: normal`.
 
-**Firefox beta (headless).**
+**Firefox (headless).**
 - `prefers-color-scheme`: pref `layout.css.prefers-color-scheme.content-override`, an integer:
   0 dark, 1 light, 2 follow the system (the default), 3 follow the browser theme. The harness sets it
   at runtime from the chrome context, which needs geckodriver's `--allow-system-access` (passing
@@ -1090,6 +1090,16 @@ passed: 4,290 cells (18,002 states), 0 unregistered, 0 harness errors, 587 s, an
 782 s. These are the first Safari passes since 2026-11-11. Firefox had a downloaded update waiting
 and installed it when `rig` first started it, then restarted, which ended the WebDriver session;
 the next `rig` passed in all three browsers. The `compare` and `coverage` rows were not rerun.
+
+For 3.0.0, the whole matrix ran at `fdb48fef` (the tooltip's plain `attr()` fallback), on macOS
+27.3 with Selenium 4.52.0; the CSS released as 3.0.0 differs from it only in a comment. `full
+--browsers chrome` with Chrome Beta 160.0.8195.19 passed on 2026-12-11: 2,145 cells (9,001
+states), 0 unregistered, 0 harness errors, 541 s. `full --browsers firefox` with Firefox 163.0
+passed on 2026-12-12: 2,145 cells (9,001 states), 0 unregistered, 0 harness errors, 412 s.
+`safari.py` with Safari 27.3 passed on 2026-12-15: light OS 2,145 cells (7,231 states), 0
+unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unregistered, 0
+harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
+gave the results in the table above.
 
 `coverage --css /css/femto.css --entry default` reports 691 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
