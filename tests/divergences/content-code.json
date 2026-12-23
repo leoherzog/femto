@@ -19,7 +19,7 @@
     "id": "pre-code-scroll-end-padding-overflow-wrap",
     "module": "content/code",
     "kind": "style",
-    "selector": "pre > code, pre > samp",
+    "selector": "pre > code, pre > samp, pre > :is(code, samp) var",
     "pseudo": "",
     "property": "overflow-wrap",
     "reference": "break-word",
@@ -29,7 +29,7 @@
     },
     "category": "natural-fix",
     "reason": "The companion of pre-code-scroll-end-padding. The breaks that break-word, which 2.1.1 lets pre > code and pre > samp inherit, adds do not count toward min-content, so with min-width: min-content code that wraps (an author white-space: pre-wrap) would widen to its longest word, and every line would wrap past the pre's edge. femto sets overflow-wrap: anywhere, which breaks lines at the same places but counts those breaks, so code that wraps keeps the pre's width. It replaces any inherited value, not only break-word: an overflow-wrap set on the pre or an ancestor no longer reaches pre > code or pre > samp. That matters only when the code wraps, and setting overflow-wrap on the code itself restores it. With white-space: pre-wrap, a word wider than the block inside a shrink-to-fit box such as a table cell now breaks inside it instead of widening the box, as it already did in normal flow.",
-    "notes": "Fixtures as for pre-code-scroll-end-padding; no fixture sets white-space, so only the computed value changes. Probed in Chrome Beta 158 and Firefox 160 beta: a pre-wrap block holding a 133-character token keeps 700px and 4 lines at 1000 (5 lines at 500), where min-width: min-content alone widened it to 1297px and 3 lines. In a table cell the same block goes from a 1333px cell and 3 lines to 700px and 4 lines. A pre-wrap pre with overflow-wrap: normal, whose 120-character token overflowed and scrolled by 556px, now breaks it (3 to 4 lines, no scroll). Safari 27.2 keeps the pre-wrap block at 700px and 4 lines. Upstream pull request picocss/pico#651."
+    "notes": "Fixtures as for pre-code-scroll-end-padding, with the var in a pre > code of content-code.html, which inherits the value; no fixture sets white-space, so only the computed value changes. Probed in Chrome Beta 158 and Firefox 160 beta: a pre-wrap block holding a 133-character token keeps 700px and 4 lines at 1000 (5 lines at 500), where min-width: min-content alone widened it to 1297px and 3 lines. In a table cell the same block goes from a 1333px cell and 3 lines to 700px and 4 lines. A pre-wrap pre with overflow-wrap: normal, whose 120-character token overflowed and scrolled by 556px, now breaks it (3 to 4 lines, no scroll). Safari 27.2 keeps the pre-wrap block at 700px and 4 lines. Upstream pull request picocss/pico#651."
   },
   {
     "id": "pre-code-scroll-end-padding-geometry",
@@ -46,5 +46,53 @@
     "category": "natural-fix",
     "reason": "The box change of pre-code-scroll-end-padding: a pre > code or pre > samp whose longest line is wider than its pre is now as wide as that line plus its padding, so its width, inline-size and the origins at its center change. Its pre keeps its size, so nothing else moves.",
     "notes": "Fixture: the long block of content-code.html, the only one in the fixtures that overflows. Its code goes from 390px to 1481.75px (Firefox 160 beta: 1482.53px) at 390 and from 1280px to 1852.19px (Firefox: 1851.73px) at 1280 in Chrome Beta 158, in every leg. Upstream pull request picocss/pico#651."
+  },
+  {
+    "id": "var-code-text",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp, var) *)",
+    "pseudo": "",
+    "property": "/^(font-(family|size)|line-height|background-(color|repeat)|caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 styles code, kbd, samp and pre as code but leaves var, the fourth of HTML's code elements, to the browser, so a variable beside a code element was plain italic body text. femto adds var to the lists that give code its font, size, line height, colors and background, so the two match. No femto rule sets font-style, so a var stays italic, as browsers draw it. The background shorthand also resets background-repeat, as it does on code.",
+    "notes": "Fixture: the var elements of #var and of both islands in content-code.html, and the one in the first paragraph of content-typography.html. Probed with standalone Selenium pages in Chrome 161 and Firefox 163, light, dark and in both islands: a var and a code with the same text have the same computed font, colors, background and padding and the same 23x32.5px box at 1000px, also in a heading, a small and right-to-left text. Every rule is at (0,0,1), so an author's var rule loaded after femto wins. Upstream issue picocss/pico#696."
+  },
+  {
+    "id": "var-code-box",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp, var) *)",
+    "pseudo": "",
+    "property": "/^(display|padding-.+|border-.+-radius|width|inline-size|height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The box side of var-code-text: a var is an inline-block with code's padding and rounded corners, so it has a used size, where the inline box of 2.1.1 reports auto, and a line that holds one is as tall as a line that holds a code.",
+    "notes": "Fixture as for var-code-text. The paragraph in content-typography.html grows from the var's box, which small-font-size-container-size also matches, since that paragraph holds a small; in content-code.html each line with a var also holds a code, so nothing else moves."
+  },
+  {
+    "id": "var-code-nested-var",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var var",
+    "pseudo": "",
+    "property": "/^(font-(family|size)|line-height|transform-origin|perspective-origin|caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": ["content-code.html"]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from var-code-text: a var inside pre, code, kbd, samp or another var is left out of the code rules, so that it is not a box inside a box and does not shrink twice, and inherits from the element around it. Inside code, kbd, samp and pre it looks as in 2.1.1. Inside another var it now inherits that var's code font, size and color.",
+    "notes": "Fixture: the var in a var of #var in content-code.html. The var elements in its code, samp, kbd > b and pre > code show no difference of their own. Probed in Chrome 161 and Firefox 163: a code whose text holds a var is as large as the same code without it (51.4x32.5px at 1000px)."
   }
 ]

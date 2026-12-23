@@ -133,7 +133,8 @@ tfoot td {
 pre,
 code,
 kbd,
-samp {
+samp,
+var:where(:not(:is(pre, code, kbd, samp, var) *)) {
   --femto-font-family: var(--femto-font-family-monospace);
 }
 kbd {
@@ -1028,7 +1029,8 @@ img:where([height]:not([width])) {
 pre,
 code,
 kbd,
-samp {
+samp,
+var:where(:not(:is(pre, code, kbd, samp, var) *)) {
   font-size: 0.875em;
   font-family: var(--femto-font-family);
 }
@@ -1043,7 +1045,8 @@ pre {
 pre,
 code,
 kbd,
-samp {
+samp,
+var:where(:not(:is(pre, code, kbd, samp, var) *)) {
   border-radius: var(--femto-border-radius);
   background: var(--femto-code-background-color);
   color: var(--femto-code-color);
@@ -1052,7 +1055,8 @@ samp {
 }
 code,
 kbd,
-samp {
+samp,
+var:where(:not(:is(pre, code, kbd, samp, var) *)) {
   display: inline-block;
   padding: 0.375rem;
 }

@@ -70,7 +70,8 @@ tfoot td {
 pre,
 code,
 kbd,
-samp {
+samp,
+var:where(:not(:is(pre, code, kbd, samp, var) *)) {
   --femto-font-family: var(--femto-font-family-monospace);
 }
 

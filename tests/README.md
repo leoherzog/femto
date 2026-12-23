@@ -762,6 +762,13 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   to the end of the padding, and `overflow-wrap: anywhere`, so code an author makes wrap keeps the
   pre's width (fixture: the long block of `content-code.html`, the only one that overflows and
   changes its box; the other blocks change only those computed values).
+  `var-code-text`, with `var-code-box`, limited to `content-code.html` and
+  `content-typography.html`: 2.1.1 left `var` at the browser's plain italics while `code`, `kbd` and
+  `samp` got the code font, colors and box; femto styles it like `code`, still in italics.
+  `var-code-nested-var`, limited to `content-code.html`: a `var` inside `pre`, `code`, `kbd`, `samp`
+  or another `var` is left out, so that it is not a box inside a box, and only the one in a `var`
+  changes, by inheriting the code style (fixtures: the paragraph `#var`, the `pre > code` with a
+  `var`, both islands, and the first paragraph of `content-typography.html`).
 - `content-button.json`: `button-long-label-max-width`, on every button and `role=button` element
   of the 25 pages that have one, not inside busy elements, dropdown menus or breadcrumbs, and
   `button-long-label-geometry`, limited to `content-button.html`. 2.1.1 sized a button or
@@ -1146,7 +1153,7 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 709 selectors over 43 pages (64 loads), 0
+`coverage --css /css/femto.css --entry default` reports 713 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
 Known limits). The other three do match fixtures, but the report rewrites their `:has(> ...)` as
 `:has(* > ...)` before it evaluates them: the modal header's two in `components/modal.css`, and the
