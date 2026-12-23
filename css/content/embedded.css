@@ -1,7 +1,9 @@
 /*
  * Embedded content: media elements align to the middle of the line, images scale down to their
  * container, iframes lose their border, audio without controls is hidden and inline SVG without a
- * fill takes the text color. The reboot rules follow normalize.css v8.0.1 and sanitize.css v13.0.0.
+ * fill takes the text color. An image with a height attribute and no width keeps that height, and
+ * where its container narrows it, the picture is fitted into the box instead of squeezed. The reboot
+ * rules follow normalize.css v8.0.1 and sanitize.css v13.0.0.
  */
 :where(audio, canvas, iframe, img, svg, video) {
   vertical-align: middle;
@@ -23,8 +25,13 @@ audio:not([controls]) {
 
 img {
   max-width: 100%;
-  height: auto;
   border-style: none;
+}
+img:where(:not([height]), [width]) {
+  height: auto;
+}
+img:where([height]:not([width])) {
+  object-fit: contain;
 }
 
 :where(svg:not([fill])) {

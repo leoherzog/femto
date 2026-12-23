@@ -1012,8 +1012,13 @@ audio:not([controls]) {
 }
 img {
   max-width: 100%;
-  height: auto;
   border-style: none;
+}
+img:where(:not([height]), [width]) {
+  height: auto;
+}
+img:where([height]:not([width])) {
+  object-fit: contain;
 }
 :where(svg:not([fill])) {
   fill: currentColor;

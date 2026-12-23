@@ -1,0 +1,56 @@
+[
+  {
+    "id": "image-height-attribute-kept",
+    "module": "content/embedded",
+    "kind": "style",
+    "selector": "img[height]:not([width])",
+    "pseudo": "",
+    "property": "/^(width|inline-size|height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "content-embedded.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 sets height: auto on every img, which beats the height attribute, so an image with a height and no width ignored it and showed at its natural size, or as wide as its container allows. That rule is only needed where max-width: 100% can narrow an image that also has a width attribute, or no height attribute, so that its height follows. femto leaves it off an image with only a height attribute, which keeps that height and takes its width from its ratio, as the attribute asks. Images with both attributes, a width alone or neither are sized as in 2.1.1.",
+    "notes": "Fixture: #height-only in content-embedded.html, a 160x90px image with height=45, which goes from 160x90 to 80x45px, and #height-only-wide, a 2400x120px image with height=100, which goes from 390x19.5 to 390x100px at 390 and from 1280x64 to 1280x100px at 1280, in Chrome 161 and Firefox 163. Probed with standalone Selenium pages in both, with an 800x400px image and height=50 in a 300px box: 300x150px becomes 100x50px in a block, card, figure, flex item, grid item, table cell and right-to-left text, a height=32 logo in a nav goes from 800x400 to 64x32px, and a 20x10px image is enlarged to 100x50px. An image with width=800 height=400 stays 300x150px, width=100 stays 100x50px, and height=\"auto\", height=\"\" and height=\"50%\" stay 300x150px. Both rules are at (0,0,1), like the img rule, so an author's img { height: 20px } loaded after femto still gives 40x20px. An image with only a height attribute whose width an author's rule sets, or whose <source> has both attributes, now also takes the attribute's height. Upstream issue picocss/pico#513."
+  },
+  {
+    "id": "image-height-attribute-object-fit",
+    "module": "content/embedded",
+    "kind": "style",
+    "selector": "img[height]:not([width])",
+    "pseudo": "",
+    "property": "object-fit",
+    "reference": "fill",
+    "femto": "contain",
+    "where": {
+      "pages": [
+        "content-embedded.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "The companion of image-height-attribute-kept. An image that keeps its height is still at most as wide as its container, so one that would be wider at that height gets a box narrower than its ratio, and object-fit's initial value, fill, would squeeze the picture into it. femto sets contain, so the picture keeps its proportions and is centered in the box, with empty space above and below it. Where the image fits, the box has the picture's ratio and only the computed value changes.",
+    "notes": "Fixture: #height-only-wide in content-embedded.html, whose picture is drawn 19.5px tall in a 100px tall box at 390 and 64px tall at 1280. Probed with standalone Selenium pages in Chrome 161 and Firefox 163: with height=300 in a 300px box, a circle in the 800x400px image is drawn 150px wide and 300px tall with object-fit: fill and 150x150px with contain. max-height: fit-content shrinks the box itself in Chrome, but does nothing in Firefox and stops Chrome from enlarging a small image. An author's object-fit rule loaded after femto still wins."
+  },
+  {
+    "id": "image-height-attribute-page-shift",
+    "module": "content/embedded",
+    "kind": "style",
+    "selector": "#height-only, #height-only-wide, :has(> #height-only), body, html",
+    "pseudo": "",
+    "property": "/^(height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "content-embedded.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from image-height-attribute-kept: the paragraphs around the two images, the module wrapper, the body and the document change height with them.",
+    "notes": "Fixture: the document of content-embedded.html goes from 1345.94 to 1376.94px at 390 and from 1487.5 to 1478.5px at 1280 in Chrome 161 (Firefox 163: 1332 to 1363px and 1473.5 to 1464.5px)."
+  }
+]

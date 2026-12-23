@@ -748,6 +748,12 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   shows no tooltip (fixtures: the three switches with `data-tooltip` in the "Switches" fieldset,
   checked, checked with `data-placement="bottom"`, both with hover and focus, and unchecked with
   `data-placement="top"`).
+- `content-embedded.json`: `image-height-attribute-kept`, with `-object-fit` and `-page-shift`,
+  limited to `content-embedded.html`. 2.1.1's `img { height: auto }` beats the `height` attribute, so
+  an image with a height and no width showed at its natural size; femto leaves `height: auto` off
+  such an image, so it keeps that height, and gives it `object-fit: contain`, so that one its
+  container narrows is centered in its box instead of squeezed (fixtures: `#height-only`, which
+  fits, and `#height-only-wide`, which does not).
 - `content-code.json`: `pre-code-scroll-end-padding`, with `-overflow-wrap`, limited to the four
   pages that have a `pre > code` or `pre > samp`, and `-geometry`, limited to `content-code.html`.
   2.1.1 padded the code or samp inside a pre but kept it as wide as the pre, so a longer line
@@ -790,7 +796,7 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
 - `rig.json`: the checks Safari cannot run (`safari-no-media-dark`,
   `safari-no-focus-visible-date-input`).
 
-The other 10 modules need no entry. Three fixtures exist to make the registry's checks meaningful:
+The other 9 modules need no entry. Three fixtures exist to make the registry's checks meaningful:
 `colors.html` has a "Two classes" block in which each span carries two neighboring utility classes
 in file order, so a change of rule order in `femto.colors.css` shows as a difference;
 `components-tooltip.html` has tooltips on an open accordion summary and on two dropdown summaries,
@@ -1140,7 +1146,7 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 707 selectors over 43 pages (64 loads), 0
+`coverage --css /css/femto.css --entry default` reports 709 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
 Known limits). The other three do match fixtures, but the report rewrites their `:has(> ...)` as
 `:has(* > ...)` before it evaluates them: the modal header's two in `components/modal.css`, and the
