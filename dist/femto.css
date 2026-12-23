@@ -2098,7 +2098,8 @@ dialog > article > footer [type=button] {
   margin-bottom: 0;
 }
 dialog > article > footer button:not(:first-of-type),
-dialog > article > footer [role=button]:not(:first-of-type) {
+dialog > article > footer [role=button]:not(:first-of-type),
+dialog > article > footer :where(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :is(button, [role=button], [type=submit], [type=reset], [type=button]) {
   margin-inline-start: calc(var(--femto-spacing) * 0.5);
 }
 dialog > article .close,

@@ -45,6 +45,83 @@
     "notes": "Fixture: the footers of components-modal.html, components-modal-show.html and classes-modal.html, whose buttons and role=button links run in the rtl legs of those pages. Probed with a standalone Selenium page in Chrome 158 and Firefox 160 beta at 390 and 1280px: an open dialog whose footer holds a three-button [role=group], two buttons and a role=button link. In right-to-left text the gap between the two plain buttons moved to their seam (gaps from left to right went from [10, 0] to [0, 10] at 1280, the mirror of left-to-right's [10, 0]), and the footer group went from seams of 1.25 and 0px with a 1.25px overhang (2.1.1 and femto before) to 1.25 and 1.25px with none. With the group fix but the footer still on margin-left, each group item after the first had margins 10px / -1.25px and the seam between the second and third opened 8.75px (7px at 390). Left-to-right footers are unchanged."
   },
   {
+    "id": "modal-footer-mixed-buttons-gap",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article > footer :is(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :is(button:first-of-type, [role=button]:first-of-type, input:is([type=submit], [type=reset], [type=button]))",
+    "pseudo": "",
+    "property": "/^margin-(left|right|inline-start)$/",
+    "reference": "0px",
+    "femto": "/^[0-9.]+px$/",
+    "where": {
+      "pages": [
+        "components-modal.html",
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 spaces the buttons of a modal footer with button:not(:first-of-type) and [role=button]:not(:first-of-type). :first-of-type counts each tag name on its own, so the first <button> after a role=button link, the first link after a <button>, and every button-type <input>, which neither selector names, had no gap but the space between them in the source, while two <button>s stood half the spacing further apart. femto adds the same margin-inline-start to any button, role=button element or button-type input that follows another one, so every pair in the row has the same gap.",
+    "notes": "Fixture: #mixed-footer in components-modal.html, a role=button link, a button and a reset, a button and a submit input, and the first role=button link after the buttons in the topmost dialogs of components-modal.html and components-modal-show.html. Probed with a standalone Selenium page in Chrome 161 and Firefox 163 at 1280px: button + submit input, link + button, reset + submit inputs and input button + button went from 4.83 to 14.83px in Chrome and from 5.27 to 15.27px in Firefox, the gap two buttons have, in ltr and rtl. The two selectors of 2.1.1 stay for a role=button link after a plain link, which has the gap in both. A [role=group] in the footer keeps its overlap margin."
+  },
+  {
+    "id": "modal-footer-mixed-buttons-wrap",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article:has(> footer > button ~ a[role=button]), dialog > article > footer:has(> button ~ a[role=button])",
+    "pseudo": "",
+    "property": "/^(height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-modal.html",
+        "components-modal-show.html"
+      ],
+      "widths": [
+        375
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from modal-footer-mixed-buttons-gap: at 375px the row of buttons before the first link was full to within 8px, so with the gap in front of it that link wraps, and the footer and its card are one row taller.",
+    "notes": "Fixture: the topmost dialogs of components-modal.html and components-modal-show.html, whose cards go from 312 to 362px and from 198 to 248px at 375px. At every other width of the matrix the rows break in the same places."
+  },
+  {
+    "id": "modal-footer-input-row",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "#mixed-footer > article > footer > input",
+    "pseudo": "",
+    "property": "/^(width|inline-size|margin-bottom|margin-block-end|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-modal.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 lines a modal footer's buttons up at its end and resets their bottom margin, but forms give [type=submit], [type=reset] and [type=button] inputs the full width, and the footer rules name only button and [role=button], so each input filled the card on a line of its own with a margin below it. femto gives those inputs, and button[type=submit], their own width and no bottom margin in the footer, so they join the row.",
+    "notes": "Fixture: the three inputs of #mixed-footer in components-modal.html, 660px wide each in 2.1.1 at 1280px and 92, 111 and 112px in femto."
+  },
+  {
+    "id": "modal-footer-input-row-geometry",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "#mixed-footer > article, #mixed-footer > article > footer",
+    "pseudo": "",
+    "property": "/^(height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-modal.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from modal-footer-input-row: with its inputs in the row instead of on lines of their own, the footer and the card around it are shorter.",
+    "notes": "Fixture: #mixed-footer in components-modal.html, whose card goes from 407 to 160px at 1280px."
+  },
+  {
     "id": "modal-close-float-inline-end",
     "module": "components/modal",
     "kind": "style",

@@ -618,7 +618,19 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   `modal-footer-button-gap-rtl`: the gap before each footer button after the first is
   `margin-inline-start`, so in right-to-left text it falls between the buttons instead of after each
   one, and a `[role=group]` in the footer keeps its own overlap margin (fixtures: the footers of the
-  three modal pages, in their rtl legs). `modal-close-float-inline-end`, with
+  three modal pages, in their rtl legs). `modal-footer-mixed-buttons-gap`, limited to
+  `components-modal.html` and `components-modal-show.html`: 2.1.1 gave that gap to
+  `button:not(:first-of-type)` and `[role=button]:not(:first-of-type)`, which count each tag name on
+  its own and leave out inputs, so a link followed by a button, a button followed by a link and any
+  button-type input had only the source's space between them; femto gives any button-like element
+  that follows another one the same gap (fixtures: `#mixed-footer`, and the first link after the
+  buttons in the topmost dialogs of both pages, which at 375 wraps onto a row of its own, so
+  `modal-footer-mixed-buttons-wrap` records the taller footers and cards).
+  `modal-footer-input-row`, with `-geometry`, limited to `components-modal.html`: 2.1.1 left submit,
+  reset and button inputs in a footer at the full width and bottom margin forms give them, so each
+  took a line of its own; femto gives them their own width and no bottom margin, so they join the
+  row and the footer and card are shorter (fixture: `#mixed-footer`).
+  `modal-close-float-inline-end`, with
   `modal-close-inline-end-rtl` and `modal-footer-text-align-end`: 2.1.1 floated the close control
   right with its spacing on its left (`margin-left: auto` outside a header) and aligned the footer
   right, so in right-to-left text the control sat against the start of the title and the footer
@@ -1108,11 +1120,11 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 691 selectors over 43 pages (64 loads), 0
-dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
-Known limits). The other three are the `[type=submit]`, `[type=reset]` and `[type=button]` forms
-of the modal footer button rule in `components/modal.css`, because no page has an `input` button in
-a modal footer. `uv run tests/static_checks.py` and `npm run lint` pass.
+`coverage --css /css/femto.css --entry default` reports 703 selectors over 43 pages (64 loads), 0
+dynamic rules without `data-states`, and three selectors that match nothing. One never can (see
+Known limits). The other two are the modal header's `header:has(> :is(...))` rules in
+`components/modal.css`, which every modal page matches: the report rewrites the `:has(> ...)` as
+`:has(* > ...)` before it evaluates them. `uv run tests/static_checks.py` and `npm run lint` pass.
 
 ## Known limits
 
