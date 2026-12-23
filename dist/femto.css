@@ -884,6 +884,11 @@ button:is([aria-current]:not([aria-current=false])):focus,
 [type=button] {
   margin-bottom: var(--femto-spacing);
 }
+@media (min-width: 768px) {
+  :where(.grid:has(> :is([type=submit], [type=reset], [type=button]))) > :is(button, :where([role=button])) {
+    margin-bottom: var(--femto-spacing);
+  }
+}
 :is(button, [type=submit], [type=button], [role=button]).secondary,
 [type=reset],
 [type=file]::file-selector-button {

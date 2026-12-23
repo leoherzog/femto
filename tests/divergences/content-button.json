@@ -56,5 +56,26 @@
     "category": "natural-fix",
     "reason": "The cap of button-long-label-max-width inside a role=group or role=search row. Every item after the first there has a negative margin-inline-start of the border width, so that neighbors share a border. Where the row sizes an item's track to the item, as an author's display: grid with an auto column does, the track is the button's width less that margin, and max-width: 100% of it cut the button one border width short of its own content: its label broke onto a second line, or the button ended a border width before the row's edge. femto caps a button after the first in a group at 100% plus the border width, so the cap allows for the overlap, and a long unbroken label still wraps inside the row. The first item, which has no negative margin, keeps the cap of 100%. An outline button, which overlaps by the border width rounded down, gets the same value as any other, a fraction of a pixel looser than it needs.",
     "notes": "Seen in run group-cap-3 (Chrome Beta 159, Firefox 161) on the buttons and role=button links after the first item of every group: calc(100% + 1px) at 390 and calc(100% + 1.25px) at 1280, where femto computed 100% before; nothing else differs, since the fixtures' groups are flex rows wider than their buttons. Probed outside the harness in the same browsers at 1280 with form[role=search] and div[role=group] set to display: grid; grid-template-columns: 1fr auto, holding a field and a button: with 2.1.1 the button is 62.5px tall and ends at the row's edge; with max-width: 100% it was 92px tall, its label on two lines, and ended 1.25px short (1px for an outline button); with this rule it matches 2.1.1. In Chrome, a button with a 62-character URL label that is the only item of a group inside a 12rem box is as wide as the box, 240px, where 2.1.1 gave 622.03px; a second such button is 241.25px wide."
+  },
+  {
+    "id": "grid-buttons-equal-height",
+    "module": "content/button",
+    "kind": "style",
+    "selector": ".grid:has(> :is([type=submit], [type=reset], [type=button])) > :is(button, [role=button]):not([type=submit], [type=reset], [type=button])",
+    "pseudo": "",
+    "property": "/^(height|block-size|margin-bottom|margin-block-end|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": ["classes-grid.html"],
+      "widths": [
+        {
+          "min": 768
+        }
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 gives [type=submit], [type=reset] and [type=button] a bottom margin and a plain button or role=button element none. In a .grid row, which stretches its items, the plain ones filled the space under the typed one's margin, so a role=button link beside a submit button was one spacing taller than it. femto gives the buttons and role=button elements of a .grid that also holds a typed button the same bottom margin from 768px, where .grid gets its columns, so they are equally tall and the grid keeps its height. Below 768px the buttons stack, each at its own height, and nothing changes.",
+    "notes": "Fixture: #grid-buttons in classes-grid.html, whose link and plain button go from 82 to 62px at 1280px, as tall as the submit button. Probed with a standalone Selenium page in Chrome 161 and Firefox 163 at 1280 and 600px: with a submit, reset or type=button <button> or <input> in either order, in div.grid and fieldset.grid, a row of 62 and 82px becomes 62 and 62px in a grid that stays 82px tall. The rule is at (0,0,1), so the margins of a modal footer, a nav item and a role=group on the grid still win, as does any later author rule. If the plain button's label wraps onto more lines than the typed one's, the row grows by one spacing (122 to 142px). A field beside a plain button is unchanged: in both, the button is one spacing taller than the field. Upstream issue picocss/pico#738."
   }
 ]

@@ -770,6 +770,11 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   button one border short and broke its label; femto caps it at 100% plus the border width, so only
   that computed value changes in the fixtures, whose groups are flex rows, and the grid case was
   probed outside the harness.
+  `grid-buttons-equal-height`, limited to `classes-grid.html` from 768px: only submit, reset and
+  `type=button` buttons have a bottom margin, so in a `.grid` row a plain button or `role=button`
+  link beside one stretched over the space that margin leaves and was one spacing taller; femto
+  gives it the same margin there, so the row's buttons are equally tall and the grid keeps its
+  height (fixture: `#grid-buttons`).
   `button-outline-width-zero`, with `link-outline-width-zero` (`content-link.json`),
   `form-field-outline-width-zero` (`forms-basics.json`) and `summary-focus-outline-width-zero`
   (`components-accordion.json`), on every button, link, form field and focused summary. 2.1.1's
@@ -1135,11 +1140,11 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 706 selectors over 43 pages (64 loads), 0
-dynamic rules without `data-states`, and three selectors that match nothing. One never can (see
-Known limits). The other two are the modal header's `header:has(> :is(...))` rules in
-`components/modal.css`, which every modal page matches: the report rewrites the `:has(> ...)` as
-`:has(* > ...)` before it evaluates them. `uv run tests/static_checks.py` and `npm run lint` pass.
+`coverage --css /css/femto.css --entry default` reports 707 selectors over 43 pages (64 loads), 0
+dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
+Known limits). The other three do match fixtures, but the report rewrites their `:has(> ...)` as
+`:has(* > ...)` before it evaluates them: the modal header's two in `components/modal.css`, and the
+`.grid` buttons' in `content/button.css`. `uv run tests/static_checks.py` and `npm run lint` pass.
 
 ## Known limits
 

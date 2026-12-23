@@ -2,8 +2,9 @@
  * Button: button, the button-like inputs, the file input's selector button and [role=button], with
  * their hover, active, focus and aria-current states, the .secondary, .contrast and .outline classes,
  * and the disabled state. A button is at most as wide as its container, plus the border it shares
- * with the item before it in a group, so a long label wraps. The reboot rules follow normalize.css
- * v8.0.1 and sanitize.css v13.0.0.
+ * with the item before it in a group, so a long label wraps. Submit, reset and type=button ones have
+ * a bottom margin, and the other buttons in their .grid row get it too, so that all are equally
+ * tall. The reboot rules follow normalize.css v8.0.1 and sanitize.css v13.0.0.
  */
 button {
   margin: 0;
@@ -86,6 +87,11 @@ button:focus, button:is([aria-current]:not([aria-current=false])):focus,
 [type=reset],
 [type=button] {
   margin-bottom: var(--femto-spacing);
+}
+@media (min-width: 768px) {
+  :where(.grid:has(> :is([type=submit], [type=reset], [type=button]))) > :is(button, :where([role=button])) {
+    margin-bottom: var(--femto-spacing);
+  }
 }
 
 :is(button, [type=submit], [type=button], [role=button]).secondary,
