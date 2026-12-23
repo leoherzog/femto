@@ -873,10 +873,10 @@ button:is([aria-current]:not([aria-current=false])):focus,
 [role=button]:is([aria-current]:not([aria-current=false])):focus {
   --femto-box-shadow: var(--femto-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--femto-outline-width) var(--femto-primary-focus);
 }
-:where(:is(button, [role=button]):not([aria-busy=true], [aria-busy=true]:not(input, select, textarea, html, form) *, details.dropdown > summary + ul *, nav[aria-label=breadcrumb] ul li a)) {
+:where(:is(button, [role=button]):not([aria-busy=true]:not(input, select, textarea, html, form) *, details.dropdown > summary + ul *, nav[aria-label=breadcrumb] ul li a)) {
   max-width: 100%;
 }
-:where(:is([role=search], [role=group]) :is(button, [role=button]):not(:nth-child(1 of :where(:not([hidden], input[type=hidden]))), [aria-busy=true], [aria-busy=true]:not(input, select, textarea, html, form) *, details.dropdown > summary + ul *, nav[aria-label=breadcrumb] ul li a)) {
+:where(:is([role=search], [role=group]) :is(button, [role=button]):not(:nth-child(1 of :where(:not([hidden], input[type=hidden]))), [aria-busy=true]:not(input, select, textarea, html, form) *, details.dropdown > summary + ul *, nav[aria-label=breadcrumb] ul li a)) {
   max-width: calc(100% + var(--femto-border-width));
 }
 [type=submit],
@@ -1987,7 +1987,7 @@ label > details.dropdown {
 }
 
 /* css/components/loading.css */
-[aria-busy=true]:not(input, select, textarea, html, form) {
+[aria-busy=true]:not(input, select, textarea, html, form, :where(button, [role=button])) {
   white-space: nowrap;
 }
 [aria-busy=true]:not(input, select, textarea, html, form)::before {
@@ -2009,6 +2009,20 @@ label > details.dropdown {
 }
 [aria-busy=true]:not(input, select, textarea, html, form):empty {
   text-align: center;
+}
+@media (forced-colors: none) {
+  :where(:is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary)) {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+  }
+  :is(button, [role=button])[aria-busy=true]:not(:where(:empty, [data-tooltip], details.dropdown[open] > summary)) > * {
+    opacity: 0;
+  }
+  :is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], :where(details.dropdown[open] > summary))::before {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
 }
 button[aria-busy=true],
 [type=submit][aria-busy=true],

@@ -708,6 +708,21 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   (fixtures: the busy elements of `components-loading.html`, `kitchen-sink.html`,
   `layout-elements.html`, `tokens-base.html`, `tokens-schemes.html` and
   `utilities-reduce-motion.html`).
+  `busy-button-label-hidden`, with `busy-button-child-hidden`, `busy-button-spinner-overlay` and
+  `busy-button-position`, on the busy buttons and `role=button` elements of those six pages that
+  have a label: 2.1.1 put the spinner in front of the label, so a button grew when it became busy
+  and pushed its neighbors along; femto centers the spinner over the label, which it makes
+  transparent with `-webkit-text-fill-color`, so the spinner and a summary's chevron keep their
+  `currentColor`, and gives the button's child elements `opacity: 0`. A button with `data-tooltip`
+  and the summary of an open dropdown, whose `::before` has another use, are left out, and forced
+  colors, which paint the label whatever its color, keep the spinner in front of it; both were
+  probed outside the harness. `busy-button-label-wraps`, on every busy button: 2.1.1's
+  `white-space: nowrap` put a wrapping label on one line, and femto leaves buttons out of it, so
+  `button-long-label-max-width` and `button-group-max-width-overlap` in `content-button.json` cover
+  busy buttons too. `busy-button-size`, `-neighbors` and `-page-shift` record the busy buttons being
+  as small as idle ones, the rows and groups around them, and the blocks and page that get shorter
+  where a row needs a line less (fixtures: every busy button of those pages, among them the button
+  with a `<b>`, `#busy-wrap`, the group and the accordion summary of `components-loading.html`).
 - `components-card.json`: `table-cells-in-card-background`, limited to `components-card.html`.
   2.1.1 filled every `th` and `td` with the page background, so in the dark scheme a table in a
   card, which is lighter, showed as a darker block, and in a `.striped` table the translucent odd
@@ -742,7 +757,7 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   pre's width (fixture: the long block of `content-code.html`, the only one that overflows and
   changes its box; the other blocks change only those computed values).
 - `content-button.json`: `button-long-label-max-width`, on every button and `role=button` element
-  of the 25 pages that have one, outside busy elements, dropdown menus and breadcrumb links, and
+  of the 25 pages that have one, not inside busy elements, dropdown menus or breadcrumbs, and
   `button-long-label-geometry`, limited to `content-button.html`. 2.1.1 sized a button or
   `role=button` link to its content, so a long unbroken label, such as a URL, widened it past its
   container; femto gives it `max-width: 100%`, so the label wraps inside the container. Every other
@@ -1120,7 +1135,7 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 703 selectors over 43 pages (64 loads), 0
+`coverage --css /css/femto.css --entry default` reports 706 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and three selectors that match nothing. One never can (see
 Known limits). The other two are the modal header's `header:has(> :is(...))` rules in
 `components/modal.css`, which every modal page matches: the report rewrites the `:has(> ...)` as

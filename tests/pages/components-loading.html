@@ -29,6 +29,16 @@
     <span aria-busy="true">Busy span with text</span>
     <span aria-busy="true"></span>
   </p>
+  <p><button aria-busy="true"><b>Busy</b> with a child element</button></p>
+  <div id="busy-wrap" style="width: 9rem; height: 8rem"><button aria-busy="true">Busy button whose label wraps</button></div>
+  <div role="group">
+    <button aria-busy="true">Busy in a group</button>
+    <button>Idle</button>
+  </div>
+  <details>
+    <summary role="button" aria-busy="true">Busy accordion</summary>
+    <p>Accordion content</p>
+  </details>
   <article aria-busy="true"></article>
   <article aria-busy="true">Busy card with text</article>
   <div aria-busy="true">Busy div</div>

@@ -99,5 +99,183 @@
     "category": "natural-fix",
     "reason": "The Firefox side of spinner-forced-color-adjust-chrome: Firefox ignores preserve-parent-color and applies the none declared before it, and its currentColor is already the forced text color. Outside forced colors mode nothing changes, but getComputedStyle reports none instead of auto.",
     "notes": "Seen in run fixes-full-1 (Chrome 158, Firefox 161) in Firefox on the busy elements of spinner-mask; forced colors were checked outside the harness as in chevron-forced-color-adjust-firefox."
+  },
+  {
+    "id": "busy-button-label-hidden",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary), :is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary) *",
+    "property": "-webkit-text-fill-color",
+    "reference": "/^rgba?\\(/",
+    "femto": "rgba(0, 0, 0, 0)",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 puts the spinner in front of a busy button's label, so setting aria-busy=true widened the button by the spinner and its margin and pushed the elements after it along. femto lays the spinner over the label and makes the label transparent, so the button keeps its idle size, and the label stays in the accessible name. It sets -webkit-text-fill-color, not color, because the spinner of a filled button and the chevron of a role=button summary are filled with currentColor. Children and pseudo-elements inherit it.",
+    "notes": "Fixture: every busy button and role=button element with a label on these pages. Probed with a standalone Selenium page in Chrome 161 and Firefox 163 at 1280px, setting aria-busy=true on 27 idle buttons: filled, .secondary, .contrast, .outline, role=button links, with child elements, an SVG or an emoji, in a role=group, role=search, nav, .grid, modal footer and busy card, closed accordion and dropdown summaries, disabled, right to left and with wrapping labels. Their size and their neighbors stay the same to 0.01px, where a one-line button grew by up to 30px and pushed the next one as far, and WebDriver's accessible names are the same as before the change. An empty busy button, input[type=submit] and busy links, spans, divs and cards are unchanged. A button with data-tooltip, whose ::before is the bubble, and an open dropdown's summary, whose ::before is the click-outside overlay, keep their label visible. A button that holds only white space is not :empty, so it keeps its idle size, 42x32px, where the spinner made it 72x62px. In forced colors, which paint a transparent label, the rules do not apply and the spinner stays before the label (Chrome with CDP emulation, Firefox with browser.display.document_color_use=2)."
+  },
+  {
+    "id": "busy-button-child-hidden",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary) > *",
+    "pseudo": "",
+    "property": "opacity",
+    "reference": "1",
+    "femto": "0",
+    "where": {
+      "pages": [
+        "components-loading.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-label-hidden: a transparent text fill does not hide an icon, an image or a text decoration, so the child elements of a busy button also get opacity: 0.",
+    "notes": "Fixture: the button with a <b> in components-loading.html."
+  },
+  {
+    "id": "busy-button-spinner-overlay",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary)",
+    "pseudo": "::before",
+    "property": "/^(display|position|top|right|bottom|left|inset-(block|inline)-(start|end)|margin-(top|right|bottom|left|(block|inline)-(start|end)))$/",
+    "reference": "/^(inline-block|static|auto|-?[0-9.]+px)$/",
+    "femto": "/^(block|absolute|auto|-?[0-9.]+px)$/",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-label-hidden: the spinner is taken out of the line and centered in the button with position: absolute, inset: 0 and margin: auto, where 2.1.1 gave it a margin-inline-end before the label.",
+    "notes": "Fixture: the spinners of the busy buttons with a label on these pages."
+  },
+  {
+    "id": "busy-button-position",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary)",
+    "pseudo": "",
+    "property": "/^(position|top|right|bottom|left|inset-(block|inline)-(start|end))$/",
+    "reference": "/^(static|auto)$/",
+    "femto": "/^(relative|0px)$/",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-label-hidden: the button is the containing block of its spinner. The rule has no specificity, so an author's own position on the button still wins. The insets compute to 0px instead of auto and nothing moves.",
+    "notes": "Fixture: the busy buttons with a label on these pages, except the one in a role=group, which 2.1.1 already positions."
+  },
+  {
+    "id": "busy-button-label-wraps",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true], :is(button, [role=button])[aria-busy=true] *",
+    "property": "text-wrap-mode",
+    "reference": "nowrap",
+    "femto": "wrap",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 sets white-space: nowrap on every busy element, to keep the spinner beside the first word. On a button whose label wraps it put the label on one line, so the button grew far past its container while busy. femto leaves buttons out of that rule, so a busy button breaks its label where the idle one does.",
+    "notes": "Fixture: every busy button and role=button element on these pages; #busy-wrap in components-loading.html holds one whose label wraps. Probed in Chrome 161 and Firefox 163 at 1280px: a button in a 120px box keeps 120x122px, where it went to 273.58x62px in Chrome, and one with a URL label in a 200px box stays 200px wide, where it went to 655.92px."
+  },
+  {
+    "id": "busy-button-size",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(button, [role=button])[aria-busy=true]:not(:empty, [data-tooltip], details.dropdown[open] > summary)",
+    "pseudo": "",
+    "property": "/^(width|height|inline-size|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-label-hidden and busy-button-label-wraps: a busy button has the width and height of the same button without aria-busy, where 2.1.1 added the spinner and its margin, 30px at 1280 and 24px at 390.",
+    "notes": "Fixture: the busy buttons with a label on these pages."
+  },
+  {
+    "id": "busy-button-neighbors",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": ":is(p, [role=group]):has(> :is(button, [role=button])[aria-busy=true]), :is(p, [role=group]):has(> :is(button, [role=button])[aria-busy=true]) > :is(button, span):not([aria-busy=true])",
+    "pseudo": "",
+    "property": "/^(width|height|inline-size|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html",
+        "layout-elements.html",
+        "tokens-base.html",
+        "tokens-schemes.html",
+        "utilities-reduce-motion.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-size: the narrower busy button leaves the other item of its group more of the width, and a row of buttons breaks in other places, so its paragraph can be a line shorter and text beside a button can break differently.",
+    "notes": "Fixture: the role=group and the paragraphs of components-loading.html, the busy paragraphs of the kitchen sink at 575px (up to 767px with fixed-typography.css, which keeps the root at 16px), of layout-elements.html at 390px and of tokens-schemes.html at 375 and 390px, and in Firefox the idle span after the busy ones in utilities-reduce-motion.html at 390px."
+  },
+  {
+    "id": "busy-button-page-shift",
+    "module": "components/loading",
+    "kind": "style",
+    "selector": "html, body, [data-module=\"components/loading\"], [data-module=\"components/loading\"] > [data-theme]",
+    "pseudo": "",
+    "property": "/^(height|block-size|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-loading.html",
+        "kitchen-sink.html"
+      ],
+      "widths": [
+        {
+          "max": 767
+        }
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from busy-button-neighbors: with rows of buttons a line shorter, the blocks around them, and on components-loading.html the page, are shorter.",
+    "notes": "Fixture: components-loading.html at 390px and the loading block of the kitchen sink at 575px, and from 576 to 767px with fixed-typography.css."
   }
 ]
