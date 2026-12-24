@@ -33,7 +33,9 @@ nesting traps (rules where native nesting differs from Sass nesting), and duplic
 "themes" covers what the harness cannot see in a theme file: tokens-light-dark-raw-text accepts
 any light-dark() text, so it compares each file's nine tokens with its 2.1.1 reference as text, the
 six in THEME_PAIRS as --femto-light-<token> and --femto-dark-<token>. The themes in
-HOVER_BACKGROUND_LIGHT_ONLY must have their light --femto-primary-hover-background in both schemes.
+HOVER_BACKGROUND_LIGHT_ONLY must have their light --femto-primary-hover-background in both schemes,
+and every theme's --femto-primary-focus must be the FOCUS_SHADES of its palette in
+css/femto.colors.css, opaque, where the reference has translucent colors.
 
 "fallback" covers what no harness browser can run, the light scheme where light-dark() is
 unsupported: the wrappers and the @supports not block in tokens/schemes.css, the dark icons inside
@@ -559,6 +561,7 @@ THEME_TOKENS = (
 )
 THEME_PAIRS = {"text-selection-color", "primary", "primary-underline", "primary-hover", "primary-hover-background", "primary-focus"}
 HOVER_BACKGROUND_LIGHT_ONLY = {"azure", "blue", "cyan", "fuchsia", "green", "jade", "orange", "pink", "zinc"}
+FOCUS_SHADES = {"light": 450, "dark": 350}
 THEME_BLOCKS = {
     "light": "[data-theme=light], :root:not([data-theme=dark]), :host(:not([data-theme=dark]))",
     "dark-media": "@media only screen and (prefers-color-scheme: dark) >> :root:not([data-theme]), :host(:not([data-theme]))",
@@ -589,7 +592,8 @@ def reference_rules(text: str) -> dict[str, dict[str, str]]:
 
 
 def themes(root: Path) -> Result:
-    r = Result("Theme files: each css/themes/<color>.css is the nine tokens of its 2.1.1 reference, text for text, the six THEME_PAIRS tokens as --femto-light-<token> and --femto-dark-<token>")
+    r = Result("Theme files: each css/themes/<color>.css is the nine tokens of its 2.1.1 reference, text for text, the six THEME_PAIRS tokens as --femto-light-<token> and --femto-dark-<token>, with primary-focus from the palette")
+    palette = dict(re.findall(r"--femto-color-([a-z]+-\d+):\s*([^;]+);", (root / "css/femto.colors.css").read_text()))
     files = sorted((root / "css/themes").glob("*.css"))
     if not files:
         r.note("no css/themes/*.css yet")
@@ -614,6 +618,8 @@ def themes(root: Path) -> Result:
                 if t in THEME_PAIRS:
                     d = light[name] if t == "primary-hover-background" and color in HOVER_BACKGROUND_LIGHT_ONLY else dark[name]
                     pairs = [(f"--femto-light-{t}", light[name]), (f"--femto-dark-{t}", d)]
+                    if t == "primary-focus":
+                        pairs = [(f"--femto-{s}-{t}", palette[f"{color}-{shade}"]) for s, shade in FOCUS_SHADES.items()]
                 else:
                     if light[name] != dark[name]:
                         r.fail(f"{rel}: reference {name} differs between the schemes but is not in THEME_PAIRS")
@@ -632,7 +638,7 @@ def themes(root: Path) -> Result:
             continue
         for (name, value), (_, want) in zip(got, expected):
             if want is not None and value != want:
-                r.fail(f"{rel}: {name}: {value} (2.1.1 reference text: {want})")
+                r.fail(f"{rel}: {name}: {value} (expected {want})")
     if r.passed:
         r.ok(f"{len(files)} theme files match their references")
     return r

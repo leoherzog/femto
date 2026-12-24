@@ -216,8 +216,8 @@ nav details.dropdown summary:focus-visible {
   --femto-primary-hover-background: light-dark(var(--femto-light-primary-hover-background), var(--femto-dark-primary-hover-background));
   --femto-primary-hover-border: var(--femto-primary-hover-background);
   --femto-primary-hover-underline: var(--femto-primary-hover);
-  --femto-light-primary-focus: rgba(2, 154, 232, 0.5);
-  --femto-dark-primary-focus: rgba(1, 170, 255, 0.375);
+  --femto-light-primary-focus: #018cd4;
+  --femto-dark-primary-focus: #01aaff;
   --femto-primary-focus: light-dark(var(--femto-light-primary-focus), var(--femto-dark-primary-focus));
   --femto-primary-inverse: #fff;
   --femto-light-secondary: #5d6b89;
@@ -236,8 +236,8 @@ nav details.dropdown summary:focus-visible {
   --femto-secondary-hover-background: light-dark(var(--femto-light-secondary-hover-background), var(--femto-dark-secondary-hover-background));
   --femto-secondary-hover-border: var(--femto-secondary-hover-background);
   --femto-secondary-hover-underline: var(--femto-secondary-hover);
-  --femto-light-secondary-focus: rgba(93, 107, 137, 0.25);
-  --femto-dark-secondary-focus: rgba(144, 158, 190, 0.25);
+  --femto-light-secondary-focus: #5d6b89;
+  --femto-dark-secondary-focus: #909ebe;
   --femto-secondary-focus: light-dark(var(--femto-light-secondary-focus), var(--femto-dark-secondary-focus));
   --femto-secondary-inverse: #fff;
   --femto-light-contrast: #181c25;
@@ -260,8 +260,8 @@ nav details.dropdown summary:focus-visible {
   --femto-light-contrast-hover-underline: var(--femto-secondary-hover);
   --femto-dark-contrast-hover-underline: var(--femto-contrast-hover);
   --femto-contrast-hover-underline: light-dark(var(--femto-light-contrast-hover-underline), var(--femto-dark-contrast-hover-underline));
-  --femto-light-contrast-focus: rgba(93, 107, 137, 0.25);
-  --femto-dark-contrast-focus: rgba(207, 213, 226, 0.25);
+  --femto-light-contrast-focus: #5d6b89;
+  --femto-dark-contrast-focus: #cfd5e2;
   --femto-contrast-focus: light-dark(var(--femto-light-contrast-focus), var(--femto-dark-contrast-focus));
   --femto-light-contrast-inverse: #fff;
   --femto-dark-contrast-inverse: #000;

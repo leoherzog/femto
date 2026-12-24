@@ -17,8 +17,8 @@
   --femto-dark-primary-hover: #79c0ff;
   --femto-light-primary-hover-background: #02659a;
   --femto-dark-primary-hover-background: #02659a;
-  --femto-light-primary-focus: rgba(2, 154, 232, 0.5);
-  --femto-dark-primary-focus: rgba(1, 170, 255, 0.375);
+  --femto-light-primary-focus: #018cd4;
+  --femto-dark-primary-focus: #01aaff;
   --femto-primary-inverse: #fff;
   --femto-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 }

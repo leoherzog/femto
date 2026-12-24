@@ -365,12 +365,13 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
 
 - `tokens.json`: what follows from declaring every color token once, on `:root, :host`, one with a
   value per scheme as `light-dark()` of a `--femto-light-<token>` and a `--femto-dark-<token>`,
-  while `data-theme` sets only `color-scheme`, and the dark hover background contrast fix.
+  while `data-theme` sets only `color-scheme`, and the contrast fixes of the dark hover background and
+  the focus ring.
   - `tokens-light-dark-raw-text`: the raw text of tokens whose femto value is a `light-dark()` pair,
     `--femto-primary-hover-background`'s pair of one value, such as `light-dark(#02659a, #02659a)`,
     among them without a theme file and in the nine themes of the hover contrast fix. It accepts any
     `light-dark()` text, so `static_checks.py --only themes` compares each theme file's nine tokens
-    with its reference as text.
+    with its reference as text, or, for `--femto-primary-focus`, with its palette.
   - `tokens-light-dark-names`: the 116 `--femto-light-<token>` and `--femto-dark-<token>` names, for
     the 56 pairs and the two validation icons; the `--femto-light-` names also feed the
     `@supports not` fallback (see Known limits).
@@ -410,6 +411,15 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
     scheme, on the page or in an island. The two tokens' raw text is `light-dark()` of the light
     value twice, which `tokens-light-dark-raw-text` covers, and `static_checks.py --only themes`
     expects that value in both halves of the pair in those nine theme files.
+  - `tokens-focus-ring-contrast-light-style`, `-light-token`, `-dark-style` and `-dark-token`:
+    2.1.1's focus colors are translucent, so the ring of links, buttons, checkboxes, radios,
+    switches, file inputs, accordion and nav dropdown summaries and button groups had 1.40:1 to
+    2.03:1 contrast with the page, below the 3:1 of WCAG 2.2's success criterion 1.4.11. femto makes
+    `--femto-primary-focus`, `--femto-secondary-focus` and `--femto-contrast-focus` opaque, with
+    palette shade 450 instead of 400 for the light primary one, which gives 3.62:1 or more. The
+    values are pinned per scheme to those of the 20 themes, and `static_checks.py --only themes`
+    ties each theme file to its own palette. In `tokens-schemes.html` the button inputs, checkboxes
+    and file inputs with their own `data-theme` show it in `--femto-form-element-focus-color` too.
 - `tokens-breakpoints.json` (`breakpoints-new-tokens`): `--femto-grid-template-columns`, which
   `tokens/breakpoints.css` sets from 768px for `.grid`. `.container` and the modal keep 2.1.1's
   literal media queries: a token-read `max-width` would be declared at every width and override
