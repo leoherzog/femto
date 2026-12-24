@@ -1191,7 +1191,15 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 714 selectors over 43 pages (64 loads), 0
+For the fixes after 3.0.0, the whole matrix ran at `60c96bcd` on 2026-12-23, on macOS 27.3.1 with
+Selenium 4.52.0. `full --browsers chrome` with Chrome Beta 161.0.8219.4 passed: 2,145 cells (9,023
+states), 0 unregistered, 0 harness errors, 612 s. `full --browsers firefox` with Firefox 163.0
+passed: 2,145 cells (9,023 states), 0 unregistered, 0 harness errors, 498 s; the two ran at the same
+time. The selftest passed all 24 controls in both, and the `compare` rows gave the results in the
+table above. Safari has not run on these changes: its last passes are those of 2026-12-15, and
+`safari.py` has to run before the next release.
+
+`coverage --css /css/femto.css --entry default` reports 715 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and seven selectors that match nothing. One never can (see
 Known limits). The other six do match fixtures, but the report rewrites their `:has(> ...)` as
 `:has(* > ...)` before it evaluates them: the modal header's two and the `closedby` dialog's two in
