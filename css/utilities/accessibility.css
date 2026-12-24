@@ -5,7 +5,7 @@
  * sanitize.css v13.0.0. In forced colors mode, focused buttons, form fields, links and dropdown
  * summaries get a Highlight outline, checkboxes, radios, switches, progress bars and range sliders
  * draw their state and track in system colors, and the overlay of a modal dialog with closedby is a
- * translucent Canvas, because Firefox drops its color.
+ * translucent Canvas that does not fade, because Firefox drops its color, also while it is animated.
  */
 [aria-controls] {
   cursor: pointer;
@@ -91,5 +91,6 @@
 
   :where(dialog:modal[closedby]:has(> article))::backdrop {
     background-color: color-mix(in srgb, Canvas 75%, transparent);
+    animation: none;
   }
 }

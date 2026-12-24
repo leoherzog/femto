@@ -2618,6 +2618,7 @@ progress:indeterminate::-moz-progress-bar {
   }
   :where(dialog:modal[closedby]:has(> article))::backdrop {
     background-color: color-mix(in srgb, Canvas 75%, transparent);
+    animation: none;
   }
 }
 
