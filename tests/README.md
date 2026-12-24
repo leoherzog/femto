@@ -649,7 +649,8 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   button-type input had only the source's space between them; femto gives any button-like element
   that follows another one the same gap (fixtures: `#mixed-footer`, and the first link after the
   buttons in the topmost dialogs of both pages, which at 375 wraps onto a row of its own, so
-  `modal-footer-mixed-buttons-wrap` records the taller footers and cards).
+  `modal-footer-mixed-buttons-wrap` records the taller footers and cards). It leaves out the items
+  of a `.grid`, which spaces them itself (guard fixture: `#grid-footer`).
   `modal-footer-input-row`, with `-geometry`, limited to `components-modal.html`: 2.1.1 left submit,
   reset and button inputs in a footer at the full width and bottom margin forms give them, so each
   took a line of its own; femto gives them their own width and no bottom margin, so they join the

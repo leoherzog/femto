@@ -2144,7 +2144,7 @@ dialog > article > footer [type=button] {
 }
 dialog > article > footer button:not(:first-of-type),
 dialog > article > footer [role=button]:not(:first-of-type),
-dialog > article > footer :where(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :is(button, [role=button], [type=submit], [type=reset], [type=button]) {
+dialog > article > footer :where(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :where(:is(button, [role=button], [type=submit], [type=reset], [type=button]):not(.grid > *)) {
   margin-inline-start: calc(var(--femto-spacing) * 0.5);
 }
 dialog > article .close,

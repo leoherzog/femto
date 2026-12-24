@@ -48,7 +48,7 @@
     "id": "modal-footer-mixed-buttons-gap",
     "module": "components/modal",
     "kind": "style",
-    "selector": "dialog > article > footer :is(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :is(button:first-of-type, [role=button]:first-of-type, input:is([type=submit], [type=reset], [type=button]))",
+    "selector": "dialog > article > footer :is(button, [role=button], [type=submit], [type=reset], [type=button]) ~ :is(button:first-of-type, [role=button]:first-of-type, input:is([type=submit], [type=reset], [type=button])):not(.grid > *)",
     "pseudo": "",
     "property": "/^margin-(left|right|inline-start)$/",
     "reference": "0px",
@@ -60,8 +60,8 @@
       ]
     },
     "category": "natural-fix",
-    "reason": "2.1.1 spaces the buttons of a modal footer with button:not(:first-of-type) and [role=button]:not(:first-of-type). :first-of-type counts each tag name on its own, so the first <button> after a role=button link, the first link after a <button>, and every button-type <input>, which neither selector names, had no gap but the space between them in the source, while two <button>s stood half the spacing further apart. femto adds the same margin-inline-start to any button, role=button element or button-type input that follows another one, so every pair in the row has the same gap.",
-    "notes": "Fixture: #mixed-footer in components-modal.html, a role=button link, a button and a reset, a button and a submit input, and the first role=button link after the buttons in the topmost dialogs of components-modal.html and components-modal-show.html. Probed with a standalone Selenium page in Chrome 161 and Firefox 163 at 1280px: button + submit input, link + button, reset + submit inputs and input button + button went from 4.83 to 14.83px in Chrome and from 5.27 to 15.27px in Firefox, the gap two buttons have, in ltr and rtl. The two selectors of 2.1.1 stay for a role=button link after a plain link, which has the gap in both. A [role=group] in the footer keeps its overlap margin."
+    "reason": "2.1.1 spaces the buttons of a modal footer with button:not(:first-of-type) and [role=button]:not(:first-of-type). :first-of-type counts each tag name on its own, so the first <button> after a role=button link, the first link after a <button>, and every button-type <input>, which neither selector names, had no gap but the space between them in the source, while two <button>s stood half the spacing further apart. femto adds the same margin-inline-start to any button, role=button element or button-type input that follows another one, so every pair in the row has the same gap. The added selector is at (0,0,3), so a margin that a page sets on such a button still applies, and it leaves out the items of a .grid, which spaces them itself.",
+    "notes": "Fixture: #mixed-footer in components-modal.html, a role=button link, a button and a reset, a button and a submit input, and the first role=button link after the buttons in the topmost dialogs of components-modal.html and components-modal-show.html. Probed with a standalone Selenium page in Chrome 161 and Firefox 163 at 1280px: button + submit input, link + button, reset + submit inputs and input button + button went from 4.83 to 14.83px in Chrome and from 5.27 to 15.27px in Firefox, the gap two buttons have, in ltr and rtl. The two selectors of 2.1.1 stay for a role=button link after a plain link, which has the gap in both. A [role=group] in the footer keeps its overlap margin. #grid-footer, a link and a button in a .grid, shows no difference: with the margin the button was 310px wide beside a 320px link at 1280px, and 288px under a 296px one at 360px."
   },
   {
     "id": "modal-footer-mixed-buttons-wrap",
