@@ -886,7 +886,7 @@ button:is([aria-current]:not([aria-current=false])):focus,
   margin-bottom: var(--femto-spacing);
 }
 @media (min-width: 768px) {
-  :where(.grid:has(> :is([type=submit], [type=reset], [type=button]))) > :is(button, :where([role=button])) {
+  :where(.grid:has(> :is([type=submit], [type=reset], [type=button]):not([hidden]))) > :is(button, :where([role=button])) {
     margin-bottom: var(--femto-spacing);
   }
 }

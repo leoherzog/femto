@@ -821,8 +821,9 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   `grid-buttons-equal-height`, limited to `classes-grid.html` from 768px: only submit, reset and
   `type=button` buttons have a bottom margin, so in a `.grid` row a plain button or `role=button`
   link beside one stretched over the space that margin leaves and was one spacing taller; femto
-  gives it the same margin there, so the row's buttons are equally tall and the grid keeps its
-  height (fixture: `#grid-buttons`).
+  gives it the same margin there, so the row's buttons are equally tall and a grid with one row
+  keeps its height (fixture: `#grid-buttons`). A hidden typed button does not count (guard fixture:
+  `#grid-hidden-submit`).
   `button-outline-width-zero`, with `link-outline-width-zero` (`content-link.json`),
   `form-field-outline-width-zero` (`forms-basics.json`) and `summary-focus-outline-width-zero`
   (`components-accordion.json`), on every button, link, form field and focused summary. 2.1.1's
