@@ -6,16 +6,16 @@
     "selector": "[data-theme=dark]:not(:root) :is([role=group], [role=search]):not([data-theme=dark] [data-theme=light] *)",
     "pseudo": "",
     "property": "box-shadow",
-    "reference": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px [12](?:\\.[0-9]+)?px$/",
-    "femto": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px [12](?:\\.[0-9]+)?px$/",
+    "reference": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px 1(?:\\.[0-9]+)?px$/",
+    "femto": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px 1(?:\\.[0-9]+)?px$/",
     "where": {
       "pages": ["components-group.html", "kitchen-sink.html", "tokens-schemes.html"],
       "schemes": ["light", "theme-light"],
       "states": ["focus"]
     },
     "category": "natural-fix",
-    "reason": "Consequence of tokens-group-island-focus-ring (tokens.json): the [role=group] and [role=search] focus ring inside a nested data-theme island whose scheme differs from the page uses the island's scheme color instead of the page's. 2.1.1 fixed the ring color in the root's scheme; light-dark() resolves it per element. This entry covers a dark island on a light page.",
-    "notes": "Matches any element carrying data-theme other than the root, and only the states that focus a control inside the group (hover never does). Both values are pinned to the single-ring shape (a color, three zero offsets and a spread in px). The entry is split by island scheme (this one: the group's nearest island is dark, on the light and theme-light legs; group-island-focus-ring-style-light-island is the mirror), because light-dark() changes nothing in an island whose scheme equals the page's. The :not() drops a group whose nearer island is light inside a dark one (tokens-schemes.html dark-light), a same-scheme island on these legs. Both values exclude the transparent zero-spread no-ring value, so a dropped ring is not registered. The spread on both sides is limited to 1px or more and under 3px: the rings are 0.0625rem (--femto-group-box-shadow-focus-with-input) and --femto-outline-width, 0.125rem (with-button), so 1px to 1.3125px and 2px to 2.625px over the 100% to 131.25% root font sizes, and every recorded difference keeps the same spread on both sides (1px, 1.25px, 2px or 2.5px). The schema cannot tie the two spreads together, so a spread change that stays inside that range is still absorbed. where.states is focus only and where.pages the three pages whose focused island groups differ (all in the focus state; layout-elements.html focuses only .secondary and .contrast buttons in its island groups, whose ring 2.1.1 already declares on the group). A group three islands deep (dark, light, dark) is not matched; no fixture focuses one."
+    "reason": "Consequence of tokens-group-island-focus-ring (tokens.json): the ring a [role=group] or [role=search] draws around a focused field inside a nested data-theme island whose scheme differs from the page uses the island's scheme color instead of the page's. 2.1.1 fixed the ring color in the root's scheme; light-dark() resolves it per element. This entry covers a dark island on a light page.",
+    "notes": "Matches any element carrying data-theme other than the root, and only the states that focus a control inside the group (hover never does). Both values are pinned to the single-ring shape (a color, three zero offsets and a spread in px). The entry is split by island scheme (this one: the group's nearest island is dark, on the light and theme-light legs; group-island-focus-ring-style-light-island is the mirror), because light-dark() changes nothing in an island whose scheme equals the page's. The :not() drops a group whose nearer island is light inside a dark one (tokens-schemes.html dark-light), a same-scheme island on these legs. Both values exclude the transparent zero-spread no-ring value, so a dropped ring is not registered. The spread on both sides is limited to 1px or more and under 2px: the ring is 0.0625rem (--femto-group-box-shadow-focus-with-input), 1px to 1.3125px over the 100% to 131.25% root font sizes. where.states is focus only and where.pages the three pages whose focused island groups differ (all in the focus state). A focused button draws its own ring, which group-focused-button-own-ring covers. A group three islands deep (dark, light, dark) is not matched; no fixture focuses one."
   },
   {
     "id": "group-island-focus-ring-style-light-island",
@@ -24,15 +24,15 @@
     "selector": "[data-theme=light]:not(:root) :is([role=group], [role=search]):not([data-theme=light] [data-theme=dark] *)",
     "pseudo": "",
     "property": "box-shadow",
-    "reference": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px [12](?:\\.[0-9]+)?px$/",
-    "femto": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px [12](?:\\.[0-9]+)?px$/",
+    "reference": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px 1(?:\\.[0-9]+)?px$/",
+    "femto": "/^rgba?\\((?!0, 0, 0, 0\\))[^)]*\\) 0px 0px 0px 1(?:\\.[0-9]+)?px$/",
     "where": {
       "pages": ["components-group.html", "kitchen-sink.html", "tokens-schemes.html"],
       "schemes": ["dark", "theme-dark"],
       "states": ["focus"]
     },
     "category": "natural-fix",
-    "reason": "Consequence of tokens-group-island-focus-ring (tokens.json): the [role=group] and [role=search] focus ring inside a nested data-theme island whose scheme differs from the page uses the island's scheme color instead of the page's. 2.1.1 fixed the ring color in the root's scheme; light-dark() resolves it per element. This entry covers a light island on a dark page.",
+    "reason": "Consequence of tokens-group-island-focus-ring (tokens.json): the ring a [role=group] or [role=search] draws around a focused field inside a nested data-theme island whose scheme differs from the page uses the island's scheme color instead of the page's. 2.1.1 fixed the ring color in the root's scheme; light-dark() resolves it per element. This entry covers a light island on a dark page.",
     "notes": "The mirror of group-island-focus-ring-style; see its notes. This one: the group's nearest island is light, on the dark and theme-dark legs. Values, spread limit and where.pages as there. The :not() drops a group whose nearer island is dark inside a light one (tokens-schemes.html light-dark), a same-scheme island on these legs. A group three islands deep (light, dark, light) is not matched; no fixture focuses one."
   },
   {
@@ -164,5 +164,57 @@
     "category": "natural-fix",
     "reason": "Consequence of group-overlap-whole-pixels: an outline button overlaps the item before it by up to 0.3125px less, so the items of its group share the group's width differently, and their widths, inline sizes and transform and perspective origins change, as do an input's ::placeholder ones.",
     "notes": "Recorded in Chromium 156 at 1280: the first of the three outline links goes from 422.859px to 422.688px wide. The selector matches every item of a group that holds an outline button."
+  },
+  {
+    "id": "group-focused-button-own-ring",
+    "module": "components/group",
+    "kind": "style",
+    "selector": ":is([role=group], [role=search]) :is(button, [type=submit], [type=reset], [type=button], [role=button]):focus",
+    "pseudo": "",
+    "property": "box-shadow",
+    "reference": "none",
+    "femto": "/^rgb\\([^)]*\\) 0px 0px 0px 2(\\.[0-9]+)?px$/",
+    "category": "natural-fix",
+    "reason": "2.1.1 removes the box-shadow of a focused button in a [role=group] or [role=search] and draws the focus ring around the whole group instead, so among several buttons the focused one differed only by its hover background, 1.20:1 against the button's own (1.13:1 to 1.41:1 with .contrast, and 1.46:1 to 1.56:1 for the text and border of .outline). WCAG 2.2 success criterion 1.4.11 asks for 3:1 for what shows the focused control. femto puts the ring, --femto-group-box-shadow-focus-with-button, on the button itself, which z-index 2 already raises above its neighbors. Its color is that of the same button outside a group: primary, secondary for .secondary and reset buttons, contrast for .contrast ones.",
+    "notes": "The femto side is pinned to one opaque ring of --femto-outline-width, 2px to 2.625px. Fixtures: every focused button of components-group.html and of the groups of the other pages that have one, among them the .outline.contrast submit input, whose border also returns (group-focused-button-field-borders). Measured outside the harness in Chrome 161 and Firefox 163, light and dark, as the largest contrast change in the button's box when the focus moves to it from the button before it: from 1.20:1 to 3.68:1 and 7.0:1 for primary buttons, 5.34:1 and 6.68:1 for .secondary, 5.34:1 and 12.2:1 for .contrast, 3.68:1 and 7.0:1 for .outline. The top and bottom edges carry it: beside a neighbor of its own color a primary ring has 1.42:1 in the light scheme and 2.04:1 in the dark one. In forced colors the button's Highlight outline does not change. Upstream issue picocss/pico#417."
+  },
+  {
+    "id": "group-focused-button-no-group-ring",
+    "module": "components/group",
+    "kind": "style",
+    "selector": ":is([role=group], [role=search]):has(:is(button, [type=submit], [type=reset], [type=button], [role=button]):focus)",
+    "pseudo": "",
+    "property": "box-shadow",
+    "reference": "/^rgba?\\([^)]*\\) 0px 0px 0px [12](\\.[0-9]+)?px$/",
+    "femto": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "category": "natural-fix",
+    "reason": "The other half of group-focused-button-own-ring: while a button has focus the group draws no ring, since the button draws its own. For a focused reset input, which 2.1.1 counted as a field, that was the 1px ring of --femto-group-box-shadow-focus-with-input.",
+    "notes": "The femto side is pinned to the empty shadow --femto-group-box-shadow has at rest. A focused field still gives its group the 1px ring, as in 2.1.1. Fixtures: as group-focused-button-own-ring, and the reset inputs of components-group.html for the 1px ring."
+  },
+  {
+    "id": "group-focused-button-field-borders",
+    "module": "components/group",
+    "kind": "style",
+    "selector": ":is([role=group], [role=search]):has(:is(button, [type=submit], [type=reset], [type=button], [role=button]):focus) :is(input:not([type=checkbox], [type=radio]), select)",
+    "pseudo": "",
+    "property": "/^border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-color$/",
+    "reference": "rgba(0, 0, 0, 0)",
+    "femto": "/^rgb\\(/",
+    "category": "natural-fix",
+    "reason": "While a button in a [role=group] or [role=search] has focus, 2.1.1 makes the borders of the group's inputs and selects transparent, so that the group's ring took their place. That also hid the borders of its button inputs, so an .outline input button, focused or not, lost its outline. With no group ring (group-focused-button-no-group-ring), femto leaves every border as it is.",
+    "notes": "The reference side is pinned to transparent and the femto side to an opaque color. Fixtures: the fields beside the focused buttons of components-group.html and of the groups of the other pages that have one, and the submit, reset and button inputs with .outline in the \"Email before outline buttons\" group."
+  },
+  {
+    "id": "group-focused-reset-other-buttons",
+    "module": "components/group",
+    "kind": "style",
+    "selector": ":is([role=group], [role=search]):has([type=reset]:focus) :is(button, [type=submit], [type=button], [role=button]):not(:focus)",
+    "pseudo": "",
+    "property": "box-shadow",
+    "reference": "/^rgb\\([^)]*\\) 0px 0px 0px 1(\\.[0-9]+)?px$/",
+    "femto": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "category": "natural-fix",
+    "reason": "2.1.1's rules for a focused field in a [role=group] or [role=search] leave out submit and button inputs but not reset ones, so focusing an <input type=reset> gave the group's other buttons the 1px ring of --femto-primary-border that they have beside a focused field. femto leaves out reset inputs too, so a focused reset is treated like the group's other buttons.",
+    "notes": "Fixtures in components-group.html: the group of an input button, a reset and a role=button link, and the search with an input button and a reset, whose resets have data-states=focus."
   }
 ]

@@ -1,9 +1,9 @@
 /*
  * Group: [role=group] and [role=search] as one inline row of buttons, inputs and selects with
- * shared borders and only the outer corners rounded, and a group focus ring drawn through :has().
- * An outline button lets the border it overlaps show through, so it overlaps by the border width
- * rounded down to whole pixels from 1px up, as browsers draw it at 1x and 2x. [role=search] rounds
- * its outer corners into a pill.
+ * shared borders and only the outer corners rounded. A focused button draws its own ring, and a
+ * focused field draws one around the whole group, through :has(). An outline button lets the border
+ * it overlaps show through, so it overlaps by the border width rounded down to whole pixels from
+ * 1px up, as browsers draw it at 1x and 2x. [role=search] rounds its outer corners into a pill.
  */
 [role=search],
 [role=group] {
@@ -69,20 +69,13 @@
 :is([role=search], [role=group]) [role=button] {
   width: auto;
 }
-:is([role=search], [role=group]):has(button:focus, [type=submit]:focus, [type=button]:focus, [role=button]:focus) {
-  --femto-group-box-shadow: var(--femto-group-box-shadow-focus-with-button);
-}
-:is([role=search], [role=group]):has(button:focus, [type=submit]:focus, [type=button]:focus, [role=button]:focus) input:not([type=checkbox], [type=radio]),
-:is([role=search], [role=group]):has(button:focus, [type=submit]:focus, [type=button]:focus, [role=button]:focus) select {
-  border-color: transparent;
-}
-:is([role=search], [role=group]):has(input:not([type=submit], [type=button]):focus, select:focus) {
+:is([role=search], [role=group]):has(input:not([type=submit], [type=reset], [type=button]):focus, select:focus) {
   --femto-group-box-shadow: var(--femto-group-box-shadow-focus-with-input);
 }
-:is([role=search], [role=group]):has(input:not([type=submit], [type=button]):focus, select:focus) button,
-:is([role=search], [role=group]):has(input:not([type=submit], [type=button]):focus, select:focus) [type=submit],
-:is([role=search], [role=group]):has(input:not([type=submit], [type=button]):focus, select:focus) [type=button],
-:is([role=search], [role=group]):has(input:not([type=submit], [type=button]):focus, select:focus) [role=button] {
+:is([role=search], [role=group]):has(input:not([type=submit], [type=reset], [type=button]):focus, select:focus) button,
+:is([role=search], [role=group]):has(input:not([type=submit], [type=reset], [type=button]):focus, select:focus) [type=submit],
+:is([role=search], [role=group]):has(input:not([type=submit], [type=reset], [type=button]):focus, select:focus) [type=button],
+:is([role=search], [role=group]):has(input:not([type=submit], [type=reset], [type=button]):focus, select:focus) [role=button] {
   --femto-button-box-shadow: 0 0 0 var(--femto-border-width) var(--femto-primary-border);
   --femto-button-hover-box-shadow: 0 0 0 var(--femto-border-width) var(--femto-primary-hover-border);
 }
@@ -91,7 +84,7 @@
 :is([role=search], [role=group]) [type=reset]:focus,
 :is([role=search], [role=group]) [type=button]:focus,
 :is([role=search], [role=group]) [role=button]:focus {
-  box-shadow: none;
+  box-shadow: var(--femto-group-box-shadow-focus-with-button);
 }
 
 [role=search] > :where([role=search] > *):nth-child(1 of :where(:not([hidden], input[type=hidden]))) {

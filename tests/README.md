@@ -413,8 +413,8 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
     expects that value in both halves of the pair in those nine theme files.
   - `tokens-focus-ring-contrast-light-style`, `-light-token`, `-dark-style` and `-dark-token`:
     2.1.1's focus colors are translucent, so the ring of links, buttons, checkboxes, radios,
-    switches, file inputs, accordion and nav dropdown summaries and button groups had 1.40:1 to
-    2.03:1 contrast with the page, below the 3:1 of WCAG 2.2's success criterion 1.4.11. femto makes
+    switches, file inputs, accordion and nav dropdown summaries had 1.40:1 to 2.03:1 contrast with
+    the page, below the 3:1 of WCAG 2.2's success criterion 1.4.11. femto makes
     `--femto-primary-focus`, `--femto-secondary-focus` and `--femto-contrast-focus` opaque, with
     palette shade 450 instead of 400 for the light primary one, which gives 3.62:1 or more. The
     values are pinned per scheme to those of the 20 themes, and `static_checks.py --only themes`
@@ -461,7 +461,7 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   selector's `:dir(rtl)` limits the entries. In Firefox the other fields of a nav share the width
   the narrower file input frees (fixture: the second nav of `components-nav.html`, whose lists and
   items are `file-input-rtl-nav-list-widths` in `components-nav.json`).
-- `components-group.json`: the island focus ring, split by the island's scheme
+- `components-group.json`: the island ring of a focused field, split by the island's scheme
   (`group-island-focus-ring-style` and `-light-island`), and `group-hidden-child-corners`, with
   `-margin`, `-geometry` and `-hidden-input`, limited to `components-group.html`. 2.1.1 found a
   group's outer controls with `:first-child` and `:last-child`, which count a `[hidden]` element or
@@ -489,6 +489,14 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   button's overlap down to whole pixels, and the items of its group share the width differently
   (fixtures: the outline links, the email input before four outline buttons and the outline search,
   and the "Right to left outline" block).
+  `group-focused-button-own-ring`, with `group-focused-button-no-group-ring`,
+  `group-focused-button-field-borders` and `group-focused-reset-other-buttons`: 2.1.1 drew a focused
+  button's ring around its whole group and hid the borders of the group's fields, so among several
+  buttons only a background 1.20:1 darker or lighter told which one had focus; femto puts the ring
+  on the button, in the color it has outside a group, and leaves the group and its fields as at
+  rest. A reset input counts as a button here, where 2.1.1 treated it as a field, with a 1px line
+  around the group and around its other buttons (fixtures: the focused buttons of every page with a
+  group).
 - `options-no-transitions.json`: six entries limited to the `option-no-transitions` preset. 2.1.1
   builds that option by compiling the gated `transition` declarations, the modal animations and the
   tooltip slides out; an appended file can only reset them, so `options/no-transitions.css` sets
@@ -1171,7 +1179,7 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 717 selectors over 43 pages (64 loads), 0
+`coverage --css /css/femto.css --entry default` reports 714 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and seven selectors that match nothing. One never can (see
 Known limits). The other six do match fixtures, but the report rewrites their `:has(> ...)` as
 `:has(* > ...)` before it evaluates them: the modal header's two and the `closedby` dialog's two in
