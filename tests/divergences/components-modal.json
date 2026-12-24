@@ -3,14 +3,14 @@
     "id": "modal-dialog-backdrop-tint",
     "module": "components/modal",
     "kind": "style",
-    "selector": "dialog:modal",
+    "selector": "dialog:modal:not([closedby]:has(> article))",
     "pseudo": "::backdrop",
     "property": "background-color",
     "reference": "rgba(0, 0, 0, 0.1)",
     "femto": "rgba(0, 0, 0, 0)",
     "category": "natural-fix",
     "reason": "2.1.1 draws the modal overlay on the full-viewport dialog itself and leaves ::backdrop to the browser, whose default dialog::backdrop background is rgba(0, 0, 0, 0.1). A dialog opened with showModal() therefore had that 10% black layer under the overlay: it looked darker than the same dialog with the open attribute (light #e7e8eb in Chrome and #e8e9ec in Firefox, against #eeeff2), it left a grey #e5e5e5 page when --femto-modal-overlay-background-color was transparent, and it appeared before the overlay faded in and stayed until it had faded out, since the opening and closing animations run only on the dialog. femto sets :where(dialog)::backdrop to background: none, so a modal dialog renders like an open one and the overlay token alone sets the color. :where() keeps the rule at (0,0,1), so an author's own ::backdrop rule loaded after femto still overrides it, as it overrode the browser default in 2.1.1.",
-    "notes": "Fixture: the three dialogs of components-modal-show.html (light island, dark island, plain), which page.js opens with showModal(). Probed with standalone Selenium pages in Chrome 158 and Firefox 160 beta, light and dark, ltr and rtl, at 500 and 1280px, with motion and reduced motion, with the token transparent, and with the opening animation frozen at 0s and 0.4s: every corner pixel of a showModal() dialog now matches the open-attribute dialog (light #eeeff2, dark #0b0c0f in Chrome and #0a0c0e in Firefox, token transparent #ffffff and #13171f, t=0 #ffffff), and open-attribute dialogs keep their 2.1.1 pixels. With focus inside the dialog, whole screenshots of the two are identical; on a dialog with nothing focusable Chrome also draws its focus ring at the viewport edge, with 2.1.1 as with femto. Author rules after femto still win: ::backdrop { background: rgba(255, 0, 0, 0.5) } and dialog::backdrop { ... } keep their 2.1.1 pixels, an author ::backdrop background-image now shows without the browser tint under it, and a [popover]::backdrop rule is unaffected. Safari was not probed (safaridriver could not start a session); WebKit's UA stylesheet has the same dialog::backdrop { background: rgba(0, 0, 0, 0.1) } rule. Upstream issue picocss/pico#565."
+    "notes": "Fixture: the three dialogs of components-modal-show.html (light island, dark island, plain), which page.js opens with showModal(); #closedby there has its own entries, modal-closedby-backdrop-overlay-light, -dark and -blur. Probed with standalone Selenium pages in Chrome 158 and Firefox 160 beta, light and dark, ltr and rtl, at 500 and 1280px, with motion and reduced motion, with the token transparent, and with the opening animation frozen at 0s and 0.4s: every corner pixel of a showModal() dialog now matches the open-attribute dialog (light #eeeff2, dark #0b0c0f in Chrome and #0a0c0e in Firefox, token transparent #ffffff and #13171f, t=0 #ffffff), and open-attribute dialogs keep their 2.1.1 pixels. With focus inside the dialog, whole screenshots of the two are identical; on a dialog with nothing focusable Chrome also draws its focus ring at the viewport edge, with 2.1.1 as with femto. Author rules after femto still win: ::backdrop { background: rgba(255, 0, 0, 0.5) } and dialog::backdrop { ... } keep their 2.1.1 pixels, an author ::backdrop background-image now shows without the browser tint under it, and a [popover]::backdrop rule is unaffected. Safari was not probed (safaridriver could not start a session); WebKit's UA stylesheet has the same dialog::backdrop { background: rgba(0, 0, 0, 0.1) } rule. Upstream issue picocss/pico#565."
   },
   {
     "id": "non-modal-dialog-backdrop-computed",
@@ -262,26 +262,70 @@
       ]
     },
     "category": "natural-fix",
-    "reason": "Follows from modal-closedby-dialog-box: the dialog no longer covers the viewport, so its background and blur move to its ::backdrop (modal-closedby-backdrop-overlay).",
+    "reason": "Follows from modal-closedby-dialog-box: the dialog no longer covers the viewport, so its background and blur move to its ::backdrop (modal-closedby-backdrop-overlay-light, -dark and -blur).",
     "notes": "Fixture as for modal-closedby-dialog-box."
   },
   {
-    "id": "modal-closedby-backdrop-overlay",
+    "id": "modal-closedby-backdrop-overlay-light",
     "module": "components/modal",
     "kind": "style",
     "selector": "dialog:modal[closedby]:has(> article)",
     "pseudo": "::backdrop",
-    "property": "/^(background-color|backdrop-filter)$/",
-    "reference": "*",
-    "femto": "*",
+    "property": "background-color",
+    "reference": "rgba(0, 0, 0, 0.1)",
+    "femto": "rgba(232, 234, 237, 0.75)",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ],
+      "schemes": [
+        "light",
+        "theme-light"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "The overlay of modal-closedby-dialog-box: the ::backdrop takes the --femto-modal-overlay-background-color and --femto-modal-overlay-backdrop-filter that 2.1.1 gives the dialog, and inherits the dialog's modal-is-opening and modal-is-closing animation, so it looks and fades the same. The selector is in :where(), so an author's own dialog::backdrop rule still wins.",
+    "notes": "Fixture as for modal-closedby-dialog-box. Probed in Chrome 161 and Firefox 163 with the animations held at 0 to 800ms, with options/no-transitions.css and with reduced motion: at most 1/255 from the dialog without the attribute. In forced colors Firefox drops the overlay's color, so utilities/accessibility.css sets Canvas at 75%, as Chrome paints it; 2.1.1's overlay is opaque in Firefox. While the ::backdrop is animated Firefox drops that color too and paints its own 10% black tint, so the rule also turns the animation off. A pixel of the overlay over Highlight in Firefox 163, with the animations held at 0 to 800ms, is (236,245,255) throughout, where it was (160,194,229) with the animation; in Chrome 161 the overlay keeps its resting color as well. The femto side is pinned to the light scheme's token, so a missing or wrong overlay fails the run; modal-closedby-backdrop-overlay-dark has the dark one."
+  },
+  {
+    "id": "modal-closedby-backdrop-overlay-dark",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "::backdrop",
+    "property": "background-color",
+    "reference": "rgba(0, 0, 0, 0.1)",
+    "femto": "rgba(8, 9, 10, 0.75)",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ],
+      "schemes": [
+        "dark",
+        "theme-dark"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "The dark scheme of modal-closedby-backdrop-overlay-light.",
+    "notes": "Fixture as for modal-closedby-dialog-box, in the dark legs. The femto side is pinned to the dark scheme's token."
+  },
+  {
+    "id": "modal-closedby-backdrop-overlay-blur",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "::backdrop",
+    "property": "backdrop-filter",
+    "reference": "none",
+    "femto": "/^blur\\((6|6\\.375|6\\.75|7\\.125|7\\.5|7\\.875)px\\)$/",
     "where": {
       "pages": [
         "components-modal-show.html"
       ]
     },
     "category": "natural-fix",
-    "reason": "The overlay of modal-closedby-dialog-box: the ::backdrop takes the --femto-modal-overlay-background-color and --femto-modal-overlay-backdrop-filter that 2.1.1 gives the dialog, and inherits the dialog's modal-is-opening and modal-is-closing animation, so it looks and fades the same. The selector is in :where(), so an author's own dialog::backdrop rule still wins.",
-    "notes": "Fixture as for modal-closedby-dialog-box. Probed in Chrome 161 and Firefox 163 with the animations held at 0 to 800ms, with options/no-transitions.css and with reduced motion: at most 1/255 from the dialog without the attribute. In forced colors Firefox drops the overlay's color, so utilities/accessibility.css sets Canvas at 75%, as Chrome paints it; 2.1.1's overlay is opaque in Firefox. While the ::backdrop is animated Firefox drops that color too and paints its own 10% black tint, so the rule also turns the animation off. A pixel of the overlay over Highlight in Firefox 163, with the animations held at 0 to 800ms, is (236,245,255) throughout, where it was (160,194,229) with the animation; in Chrome 161 the overlay keeps its resting color as well."
+    "reason": "The blur of modal-closedby-backdrop-overlay-light: the ::backdrop takes the --femto-modal-overlay-backdrop-filter that 2.1.1 gives the dialog.",
+    "notes": "Fixture as for modal-closedby-dialog-box. The femto side is pinned to 0.375rem at the six root font sizes, 16 to 21px."
   },
   {
     "id": "modal-closedby-backdrop-scroll",

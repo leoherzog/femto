@@ -48,20 +48,100 @@
     "notes": "Fixture: the long block of content-code.html, the only one in the fixtures that overflows. Its code goes from 390px to 1481.75px (Firefox 160 beta: 1482.53px) at 390 and from 1280px to 1852.19px (Firefox: 1851.73px) at 1280 in Chrome Beta 158, in every leg. Upstream pull request picocss/pico#651."
   },
   {
-    "id": "var-code-text",
+    "id": "var-code-text-font",
     "module": "content/code",
     "kind": "style",
-    "selector": "var:not(:is(pre, code, kbd, samp, var) *)",
+    "selector": "var:not(:is(pre, code, kbd, samp) *)",
     "pseudo": "",
-    "property": "/^(font-(family|size)|line-height|background-(color|repeat)|caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
-    "reference": "*",
-    "femto": "*",
+    "property": "font-family",
+    "reference": "/^system-ui, /",
+    "femto": "/^ui-monospace, /",
     "where": {
       "pages": ["content-code.html", "content-typography.html"]
     },
     "category": "natural-fix",
-    "reason": "2.1.1 styles code, kbd, samp and pre as code but leaves var, the fourth of HTML's code elements, to the browser, so a variable beside a code element was plain italic body text. femto adds var to the lists that give code its font, size, line height, colors and background, so the two match. No femto rule sets font-style, so a var stays italic, as browsers draw it. The background shorthand also resets background-repeat, as it does on code.",
-    "notes": "Fixture: the var elements of #var and of both islands in content-code.html, and the one in the first paragraph of content-typography.html. Probed with standalone Selenium pages in Chrome 161 and Firefox 163, light, dark and in both islands: a var and a code with the same text have the same computed font, colors, background and padding and the same 23x32.5px box at 1000px, also in a heading, a small and right-to-left text. Every rule is at (0,0,1), so an author's var rule loaded after femto wins. Upstream issue picocss/pico#696."
+    "reason": "2.1.1 styles code, kbd, samp and pre as code but leaves var, the fourth of HTML's code elements, to the browser, so a variable beside a code element was plain italic body text. femto adds var to the lists that give code its font, size, line height, colors and background, so the two match. No femto rule sets font-style, so a var stays italic, as browsers draw it.",
+    "notes": "Fixture: the var elements of #var and of both islands in content-code.html, and the one in the first paragraph of content-typography.html. Probed with standalone Selenium pages in Chrome 161 and Firefox 163, light, dark and in both islands: a var and a code with the same text have the same computed font, colors, background and padding and the same 23x32.5px box at 1000px, also in a heading, a small and right-to-left text. Every rule is at (0,0,1), so an author's var rule loaded after femto wins. Upstream issue picocss/pico#696. This entry and the var-code-text ones after it pin the femto side to the values of code, so a var in any other font, size or color fails the run. They also match a var in a var, which inherits all but the background (var-code-nested-var)."
+  },
+  {
+    "id": "var-code-text-size",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp) *)",
+    "pseudo": "",
+    "property": "font-size",
+    "reference": "/^(16|17|18|19|20|21)px$/",
+    "femto": "/^(14|14\\.8(75|833)|15\\.75|16\\.6(25|333)|17\\.5|18\\.3(75|833))px$/",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The size of var-code-text-font: 0.875em, as code has.",
+    "notes": "Fixture as for var-code-text-font. Pinned to 0.875 of the six root font sizes, as Chrome and as Firefox round it."
+  },
+  {
+    "id": "var-code-text-line-height",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp) *)",
+    "pseudo": "",
+    "property": "line-height",
+    "reference": "/^[0-9.]+px$/",
+    "femto": "normal",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The line height of var-code-text-font: normal, as code has.",
+    "notes": "Fixture as for var-code-text-font."
+  },
+  {
+    "id": "var-code-text-color-light",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp) *)",
+    "pseudo": "",
+    "property": "/^(caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
+    "reference": "rgb(55, 60, 68)",
+    "femto": "rgb(100, 107, 121)",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The color of var-code-text-font in the light scheme: --femto-code-color, as code has, and with it every color that follows the text.",
+    "notes": "Fixture as for var-code-text-font. Pinned on both sides, which keeps the entry to one scheme, so where.schemes is not set: the islands show the same change."
+  },
+  {
+    "id": "var-code-text-color-dark",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp) *)",
+    "pseudo": "",
+    "property": "/^(caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
+    "reference": "rgb(194, 199, 208)",
+    "femto": "rgb(136, 145, 164)",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The dark scheme of var-code-text-color-light.",
+    "notes": "Fixture as for var-code-text-font."
+  },
+  {
+    "id": "var-code-text-background",
+    "module": "content/code",
+    "kind": "style",
+    "selector": "var:not(:is(pre, code, kbd, samp, var) *)",
+    "pseudo": "",
+    "property": "/^background-(color|repeat)$/",
+    "reference": "/^(rgba\\(0, 0, 0, 0\\)|no-repeat)$/",
+    "femto": "/^(rgb\\((243, 24[45](\\.5)?, 24[67](\\.75)?|26, 3[01](\\.5)?, 40(\\.25)?)\\)|repeat)$/",
+    "where": {
+      "pages": ["content-code.html", "content-typography.html"]
+    },
+    "category": "natural-fix",
+    "reason": "The background of var-code-text-font: --femto-code-background-color, as code has. The background shorthand also resets background-repeat, as it does on code.",
+    "notes": "Fixture as for var-code-text-font. Pinned to the light and the dark token. A var in a var has no background of its own."
   },
   {
     "id": "var-code-box",
@@ -76,8 +156,8 @@
       "pages": ["content-code.html", "content-typography.html"]
     },
     "category": "natural-fix",
-    "reason": "The box side of var-code-text: a var is an inline-block with code's padding and rounded corners, so it has a used size, where the inline box of 2.1.1 reports auto, and a line that holds one is as tall as a line that holds a code.",
-    "notes": "Fixture as for var-code-text. The paragraph in content-typography.html grows from the var's box, which small-font-size-container-size also matches, since that paragraph holds a small; in content-code.html each line with a var also holds a code, so nothing else moves."
+    "reason": "The box side of var-code-text-font: a var is an inline-block with code's padding and rounded corners, so it has a used size, where the inline box of 2.1.1 reports auto, and a line that holds one is as tall as a line that holds a code.",
+    "notes": "Fixture as for var-code-text-font. The paragraph in content-typography.html grows from the var's box, which small-font-size-container-size also matches, since that paragraph holds a small; in content-code.html each line with a var also holds a code, so nothing else moves."
   },
   {
     "id": "var-code-nested-var",
@@ -85,14 +165,14 @@
     "kind": "style",
     "selector": "var var",
     "pseudo": "",
-    "property": "/^(font-(family|size)|line-height|transform-origin|perspective-origin|caret-color|color|column-rule-color|row-rule-color|outline-color|text-decoration-color|text-emphasis-color|-webkit-text-(fill|stroke)-color|border-.+-color)$/",
+    "property": "/^(transform|perspective)-origin$/",
     "reference": "*",
     "femto": "*",
     "where": {
       "pages": ["content-code.html"]
     },
     "category": "natural-fix",
-    "reason": "Follows from var-code-text: a var inside pre, code, kbd, samp or another var is left out of the code rules, so that it is not a box inside a box and does not shrink twice, and inherits from the element around it. Inside code, kbd, samp and pre it looks as in 2.1.1. Inside another var it now inherits that var's code font, size and color.",
+    "reason": "Follows from var-code-text-font: a var inside pre, code, kbd, samp or another var is left out of the code rules, so that it is not a box inside a box and does not shrink twice, and inherits from the element around it. Inside code, kbd, samp and pre it looks as in 2.1.1. Inside another var it now inherits that var's code font, size and color, which the var-code-text entries cover, and its origins move with its size.",
     "notes": "Fixture: the var in a var of #var in content-code.html. The var elements in its code, samp, kbd > b and pre > code show no difference of their own. Probed in Chrome 161 and Firefox 163: a code whose text holds a var is as large as the same code without it (51.4x32.5px at 1000px)."
   }
 ]

@@ -684,7 +684,7 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   spacing, and the grid items' minimum sizes compute to `auto` (fixtures: every modal header of the
   three modal pages in ltr and rtl, and the kitchen sink's closed dialogs).
   `modal-closedby-dialog-box`, with `modal-closedby-dialog-overlay-cleared`,
-  `modal-closedby-backdrop-overlay`, `modal-closedby-backdrop-scroll` and
+  `modal-closedby-backdrop-overlay-light`, `-dark` and `-blur`, `modal-closedby-backdrop-scroll` and
   `modal-closedby-card-margin`, limited to `components-modal-show.html`: 2.1.1's dialog fills the
   viewport, and a browser closes a `closedby="any"` dialog only on a click outside its box, so none
   ever did. A modal dialog with a `closedby` attribute and an `<article>` child is now the size of
@@ -797,7 +797,8 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   to the end of the padding, and `overflow-wrap: anywhere`, so code an author makes wrap keeps the
   pre's width (fixture: the long block of `content-code.html`, the only one that overflows and
   changes its box; the other blocks change only those computed values).
-  `var-code-text`, with `var-code-box`, limited to `content-code.html` and
+  `var-code-text-font`, `-size`, `-line-height`, `-color-light`, `-color-dark` and `-background`,
+  pinned to the values of `code`, with `var-code-box`, limited to `content-code.html` and
   `content-typography.html`: 2.1.1 left `var` at the browser's plain italics while `code`, `kbd` and
   `samp` got the code font, colors and box; femto styles it like `code`, still in italics.
   `var-code-nested-var`, limited to `content-code.html`: a `var` inside `pre`, `code`, `kbd`, `samp`
