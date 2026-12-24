@@ -161,5 +161,66 @@
     "category": "natural-fix",
     "reason": "As button-outline-width-zero (content-button.json), on every input, select and textarea: femto writes outline: 0 where 2.1.1's source has outline: none, as 2.1.1's minified builds do, so outline-width computes 0 instead of the initial 3px.",
     "notes": "Seen in run outline-1 (Chrome Beta 159, Firefox 161) on every input, select and textarea, in every state."
+  },
+  {
+    "id": "invalid-dark-border-contrast",
+    "module": "forms/basics",
+    "kind": "style",
+    "selector": ":is(input, select, textarea, details.dropdown > summary)[aria-invalid=true]",
+    "pseudo": "",
+    "property": "/^(border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-color|background-color|box-shadow)$/",
+    "reference": "/^(rgb\\((149|150|149\\.5), 74, 80\\)|rgb\\((183|183\\.25), (63|64|63\\.5), 59\\))( 0px 0px 0px [0-9.]+px)?$/",
+    "femto": "/^(rgb\\((200|200\\.25), (79|79\\.25), (72|72\\.25)\\)|rgb\\(214, 92, 86\\))( 0px 0px 0px [0-9.]+px)?$/",
+    "category": "natural-fix",
+    "reason": "Contrast fix. In the dark scheme 2.1.1 draws the border and the icon of a field with aria-invalid=true in rgb(149.5, 74, 80), which has 2.60:1 contrast with the field's background and 2.90:1 with the page, and the border and ring of a focused or pressed one in rgb(183.25, 63.5, 59), 3.01:1 and 3.26:1. The border and the icon are the only signs of the state in the field, and WCAG 2.2 success criterion 1.4.11 asks for 3:1. femto uses rgb(200.25, 79.25, 72.25), the light scheme's color for a focused invalid field and for the icon, at rest, 3.59:1 on the field and 4.02:1 on the page, and rgb(214, 92, 86) for focus and press, 4.36:1 on the active field and 4.74:1 on the page. A checked invalid checkbox or switch is filled with the border color, so its fill gets brighter too, and its white check goes from 6.21:1 to 4.48:1.",
+    "notes": "Both sides are pinned to the two dark colors, which keeps the entry to the dark scheme: where.schemes is not set, because the data-theme=dark islands of the light legs show the same change. The schema cannot tie the resting color of one side to that of the other. The box-shadow is the ring of a focused or pressed field. The light scheme and aria-invalid=false do not change. Fixtures: every aria-invalid=true field, checkbox, radio, switch and dropdown summary in the dark legs and islands. Measured outside the harness as the pixels of a screenshot in Chrome 161 and Firefox 163, with data-theme=dark, a dark media scheme and a dark island: border and icon from 2.59:1 or 2.60:1 to 3.58:1 on the field, focused border from 3.00:1 to 4.35:1."
+  },
+  {
+    "id": "invalid-dark-icon-contrast",
+    "module": "forms/basics",
+    "kind": "style",
+    "selector": ":is(input, textarea)[aria-invalid=true]",
+    "pseudo": "",
+    "property": "background-image",
+    "reference": "/stroke='rgb\\(149\\.5, 74, 80\\)'/",
+    "femto": "/stroke='rgb\\(200\\.25, 79\\.25, 72\\.25\\)'/",
+    "category": "natural-fix",
+    "reason": "The icon half of invalid-dark-border-contrast: --femto-icon-invalid is an SVG whose stroke has the border's color, so in the dark scheme it goes from 2.60:1 to 3.59:1 on the field.",
+    "notes": "See invalid-dark-border-contrast. The image is the same but for its stroke."
+  },
+  {
+    "id": "invalid-dark-contrast-token",
+    "module": "forms/basics",
+    "kind": "token",
+    "token": "/^--femto-form-element-invalid-(border|active-border|focus)-color$/",
+    "property": "/^(color|background-color|border-top-color|outline-color)$/",
+    "reference": "/^(rgb\\((149|150|149\\.5), 74, 80\\)|rgb\\((183|183\\.25), (63|64|63\\.5), 59\\))$/",
+    "femto": "/^(rgb\\((200|200\\.25), (79|79\\.25), (72|72\\.25)\\)|rgb\\(214, 92, 86\\))$/",
+    "category": "natural-fix",
+    "reason": "The tokens of invalid-dark-border-contrast at the dark anchors. --femto-form-element-invalid-focus-color is the active border color.",
+    "notes": "See invalid-dark-border-contrast. The raw text of these tokens is light-dark(), which tokens-light-dark-raw-text covers."
+  },
+  {
+    "id": "invalid-dark-icon-contrast-token",
+    "module": "forms/basics",
+    "kind": "token",
+    "token": "--femto-icon-invalid",
+    "property": "/^(background-image|filter|backdrop-filter|content)$/",
+    "reference": "/stroke='rgb\\(149\\.5, 74, 80\\)'/",
+    "femto": "/stroke='rgb\\(200\\.25, 79\\.25, 72\\.25\\)'/",
+    "category": "natural-fix",
+    "reason": "The token of invalid-dark-icon-contrast at the dark anchors.",
+    "notes": "See invalid-dark-icon-contrast. The harness resolves the token through background-image and, because they take a url() too, through filter, backdrop-filter and content."
+  },
+  {
+    "id": "invalid-dark-icon-contrast-token-raw",
+    "module": "forms/basics",
+    "kind": "token-raw",
+    "token": "--femto-icon-invalid",
+    "reference": "/stroke='rgb\\(149\\.5, 74, 80\\)'/",
+    "femto": "/stroke='rgb\\(200\\.25, 79\\.25, 72\\.25\\)'/",
+    "category": "natural-fix",
+    "reason": "The raw text of invalid-dark-icon-contrast-token.",
+    "notes": "See invalid-dark-icon-contrast."
   }
 ]

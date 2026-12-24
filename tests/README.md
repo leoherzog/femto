@@ -444,6 +444,12 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   femto icon on them, so there only the computed value changes (fixtures: the `aria-invalid` date in
   "Validation states" of `forms-basics.html`, and the invalid date, the valid time and the islands'
   invalid dates of `forms-input-date.html`).
+  `invalid-dark-border-contrast`, with `invalid-dark-icon-contrast`, `invalid-dark-contrast-token`,
+  `invalid-dark-icon-contrast-token` and `-token-raw`: in the dark scheme 2.1.1's border and icon of
+  a field with `aria-invalid="true"` have 2.60:1 contrast with the field and its focused border
+  3.01:1; femto uses brighter reds, 3.59:1 and 4.36:1, which also fill a checked invalid checkbox or
+  switch. Both sides are pinned to those colors (fixtures: every invalid field in the dark legs and
+  the dark islands).
 - `forms-input-date.json`: `group-date-input-min-width`, with `-narrow-column-geometry` from 768px,
   limited to `forms-input-date.html`. 2.1.1 left a date-family input in `[role=group]` or
   `[role=search]` at a flex item's `min-width: auto`, so it kept the native field's width and pushed
