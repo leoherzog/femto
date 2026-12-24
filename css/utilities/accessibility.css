@@ -3,8 +3,9 @@
  * disabled elements, and display and clipping for elements with both hidden and aria-hidden=false
  * (Misc's [hidden] rule still hides them, as in 2.1.1), based on normalize.css v8.0.1 and
  * sanitize.css v13.0.0. In forced colors mode, focused buttons, form fields, links and dropdown
- * summaries get a Highlight outline, and checkboxes, radios, switches, progress bars and range
- * sliders draw their state and track in system colors.
+ * summaries get a Highlight outline, checkboxes, radios, switches, progress bars and range sliders
+ * draw their state and track in system colors, and the overlay of a modal dialog with closedby is a
+ * translucent Canvas, because Firefox drops its color.
  */
 [aria-controls] {
   cursor: pointer;
@@ -86,5 +87,9 @@
   [type=range]:disabled {
     --femto-range-border-color: GrayText;
     --femto-range-thumb-border-color: GrayText;
+  }
+
+  :where(dialog:modal[closedby]:has(> article))::backdrop {
+    background-color: color-mix(in srgb, Canvas 75%, transparent);
   }
 }

@@ -2092,6 +2092,30 @@ dialog > article {
     max-width: 700px;
   }
 }
+dialog:where(:modal[closedby]:has(> article)) {
+  width: fit-content;
+  min-width: 0;
+  max-width: calc(100% - var(--femto-spacing) * 2);
+  height: fit-content;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+}
+:where(dialog:modal[closedby]:has(> article))::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-backdrop-filter: var(--femto-modal-overlay-backdrop-filter);
+  backdrop-filter: var(--femto-modal-overlay-backdrop-filter);
+  background-color: var(--femto-modal-overlay-background-color);
+  animation: inherit;
+}
+dialog:where(:modal[closedby]) > article {
+  width: 100vw;
+  margin: 0;
+}
 dialog > article > header > * {
   margin-bottom: 0;
 }
@@ -2598,6 +2622,9 @@ progress:indeterminate::-moz-progress-bar {
   [type=range]:disabled {
     --femto-range-border-color: GrayText;
     --femto-range-thumb-border-color: GrayText;
+  }
+  :where(dialog:modal[closedby]:has(> article))::backdrop {
+    background-color: color-mix(in srgb, Canvas 75%, transparent);
   }
 }
 

@@ -4,7 +4,8 @@
  * end, submit and reset buttons included, with the same gap between any two of them. A header whose
  * child is the close control is a grid that centers it on the header's first item, whatever that
  * title's line height. The modal-is-open, modal-is-opening and modal-is-closing classes on <html>
- * lock scrolling and run the opening and closing animations.
+ * lock scrolling and run the opening and closing animations. A modal dialog with a closedby
+ * attribute is as large as its card, over an overlay drawn on its ::backdrop, and looks the same.
  */
 :root,
 :host {
@@ -50,6 +51,33 @@ dialog > article {
   dialog > article {
     max-width: 700px;
   }
+}
+
+/* A click closes a closedby=any dialog only when it lands outside the dialog's box, so that box is
+   the card's. Any value of closedby counts, so that changing it does not change the overlay. */
+dialog:where(:modal[closedby]:has(> article)) {
+  width: fit-content;
+  min-width: 0;
+  max-width: calc(100% - var(--femto-spacing) * 2);
+  height: fit-content;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+}
+:where(dialog:modal[closedby]:has(> article))::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-backdrop-filter: var(--femto-modal-overlay-backdrop-filter);
+  backdrop-filter: var(--femto-modal-overlay-backdrop-filter);
+  background-color: var(--femto-modal-overlay-background-color);
+  animation: inherit;
+}
+dialog:where(:modal[closedby]) > article {
+  width: 100vw;
+  margin: 0;
 }
 dialog > article > header > * {
   margin-bottom: 0;

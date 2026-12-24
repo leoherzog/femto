@@ -656,6 +656,14 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   tracks, the control and the title in grid placement, the title column ends at the control's
   spacing, and the grid items' minimum sizes compute to `auto` (fixtures: every modal header of the
   three modal pages in ltr and rtl, and the kitchen sink's closed dialogs).
+  `modal-closedby-dialog-box`, with `modal-closedby-dialog-overlay-cleared`,
+  `modal-closedby-backdrop-overlay`, `modal-closedby-backdrop-scroll` and
+  `modal-closedby-card-margin`, limited to `components-modal-show.html`: 2.1.1's dialog fills the
+  viewport, and a browser closes a `closedby="any"` dialog only on a click outside its box, so none
+  ever did. A modal dialog with a `closedby` attribute and an `<article>` child is now the size of
+  that card, and its `::backdrop` takes the overlay's color, blur, animation and scroll containment,
+  so it looks as it did (fixture: `#closedby`). The clicks, the animations, reduced motion, forced
+  colors and changing `closedby` while open were probed outside the harness.
 - `components-accordion.json`: `accordion-summary-flow-root`, on every summary. 2.1.1 floats the
   chevron at the end of the summary's last line but leaves the summary a list item, which does not
   contain floats, so a chevron that wraps below a full last line hung out of the summary, half
@@ -1153,10 +1161,11 @@ unregistered, 0 harness errors, 992 s; dark OS 2,145 cells (5,447 states), 0 unr
 harness errors, 753 s. The selftest passed all 24 controls in each browser, and the `compare` rows
 gave the results in the table above.
 
-`coverage --css /css/femto.css --entry default` reports 713 selectors over 43 pages (64 loads), 0
-dynamic rules without `data-states`, and four selectors that match nothing. One never can (see
-Known limits). The other three do match fixtures, but the report rewrites their `:has(> ...)` as
-`:has(* > ...)` before it evaluates them: the modal header's two in `components/modal.css`, and the
+`coverage --css /css/femto.css --entry default` reports 717 selectors over 43 pages (64 loads), 0
+dynamic rules without `data-states`, and seven selectors that match nothing. One never can (see
+Known limits). The other six do match fixtures, but the report rewrites their `:has(> ...)` as
+`:has(* > ...)` before it evaluates them: the modal header's two and the `closedby` dialog's two in
+`components/modal.css`, that dialog's forced colors one in `utilities/accessibility.css`, and the
 `.grid` buttons' in `content/button.css`. `uv run tests/static_checks.py` and `npm run lint` pass.
 
 ## Known limits

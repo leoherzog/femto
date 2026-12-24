@@ -228,5 +228,95 @@
     "category": "natural-fix",
     "reason": "The title side of modal-header-close-grid: the header's other children fill the first column, so they end at the close control's spacing instead of running under it, which narrows their width and moves the origins computed from it; as grid items their minimum sizes compute to auto.",
     "notes": "Fixture: the h2 titles and the subtitle p of the pages listed in modal-header-close-grid, and the h3 titles of the closed dialogs in kitchen-sink.html, which change in grid-column-start only. At 1280px the title column is 620px where 2.1.1's block was 660px, and at 400px 304px where it was 336px."
+  },
+  {
+    "id": "modal-closedby-dialog-box",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "",
+    "property": "/^((min-|max-)?(width|height|inline-size|block-size)|margin-.+|overflow-.+|transform-origin|perspective-origin)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "2.1.1 sizes every dialog to the viewport and draws the overlay on it. A browser closes a closedby=any dialog when a click lands outside the dialog's box, so with that box no click ever did. femto gives a modal dialog that has a closedby attribute and a card the size of the card, centered by the browser's own auto margins, so a click on the overlay closes a closedby=any dialog. The attribute's value does not matter, so changing it while the dialog is open changes nothing on the page. Dialogs without the attribute, dialogs opened with show() and dialogs with no article child keep 2.1.1's box.",
+    "notes": "Fixture: #closedby in components-modal-show.html. Probed with standalone Selenium pages in Chrome 161 and Firefox 163, with pointer and touch input: clicks 10px outside the card and in the viewport's corner left a closedby=any dialog open; now clicks 3px outside each side and in the corner close it, with and without .modal-is-open, and clicks 3px inside the card leave it open; closerequest, none and no attribute never close; a drag from the card to the overlay or back does not close; nested dialogs close one at a time; Escape works as before. At viewports from 320px (500px in Firefox) to 1400px wide and 150 to 701px tall, with short and long cards, light, dark, islands, rtl, classic scrollbars, and author max-width, spacing and overlay tokens, the card's box is the same as without the attribute and pixels differ by at most 3/255 in Chrome and 0 in Firefox (apart from its scrollbar on scrolling cards). Not the same: a percentage width on the card now refers to the shrunken dialog, so width: 50% goes from 500 to about 155px at 1000px. Switching closedby between any, none and closerequest while open changes no pixel. A click listener that tests event.target and the dialog's rectangle, the usual fallback for browsers without closedby, never fired and now does. Upstream discussion picocss/pico#742."
+  },
+  {
+    "id": "modal-closedby-dialog-overlay-cleared",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "",
+    "property": "/^(background-color|backdrop-filter)$/",
+    "reference": "*",
+    "femto": "/^(none|rgba\\(0, 0, 0, 0\\))$/",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from modal-closedby-dialog-box: the dialog no longer covers the viewport, so its background and blur move to its ::backdrop (modal-closedby-backdrop-overlay).",
+    "notes": "Fixture as for modal-closedby-dialog-box."
+  },
+  {
+    "id": "modal-closedby-backdrop-overlay",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "::backdrop",
+    "property": "/^(background-color|backdrop-filter)$/",
+    "reference": "*",
+    "femto": "*",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "The overlay of modal-closedby-dialog-box: the ::backdrop takes the --femto-modal-overlay-background-color and --femto-modal-overlay-backdrop-filter that 2.1.1 gives the dialog, and inherits the dialog's modal-is-opening and modal-is-closing animation, so it looks and fades the same. The selector is in :where(), so an author's own dialog::backdrop rule still wins.",
+    "notes": "Fixture as for modal-closedby-dialog-box. Probed in Chrome 161 and Firefox 163 with the animations held at 0 to 800ms, with options/no-transitions.css and with reduced motion: at most 1/255 from the dialog without the attribute. In forced colors Firefox drops the overlay's color, so utilities/accessibility.css sets Canvas at 75%, as Chrome paints it; 2.1.1's overlay is opaque in Firefox."
+  },
+  {
+    "id": "modal-closedby-backdrop-scroll",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby]:has(> article)",
+    "pseudo": "::backdrop",
+    "property": "/^(overflow|overscroll-behavior)-(x|y|block|inline)$/",
+    "reference": "/^(visible|auto)$/",
+    "femto": "/^(hidden|contain)$/",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from modal-overscroll-contain: with the overlay on the ::backdrop, the ::backdrop has to contain the scrolling there, and overscroll-behavior needs a scroll container, so femto gives it overflow: hidden.",
+    "notes": "Fixture as for modal-closedby-dialog-box. Probed in Chrome 161: a wheel turn over the overlay leaves the page still, as without the attribute, and scrolls it by 120px if either declaration is missing. In headless Firefox 163 a WebDriver wheel turn scrolls the page with and without the attribute, so it shows no difference there."
+  },
+  {
+    "id": "modal-closedby-card-margin",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog:modal[closedby] > article",
+    "pseudo": "",
+    "property": "/^margin-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)$/",
+    "reference": "*",
+    "femto": "0px",
+    "where": {
+      "pages": [
+        "components-modal-show.html"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from modal-closedby-dialog-box: the space around the card is outside the dialog, whose maximum width leaves the same --femto-spacing on each side, instead of the card's margin inside it.",
+    "notes": "Fixture as for modal-closedby-dialog-box."
   }
 ]
