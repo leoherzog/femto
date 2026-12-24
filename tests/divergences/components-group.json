@@ -216,5 +216,26 @@
     "category": "natural-fix",
     "reason": "2.1.1's rules for a focused field in a [role=group] or [role=search] leave out submit and button inputs but not reset ones, so focusing an <input type=reset> gave the group's other buttons the 1px ring of --femto-primary-border that they have beside a focused field. femto leaves out reset inputs too, so a focused reset is treated like the group's other buttons.",
     "notes": "Fixtures in components-group.html: the group of an input button, a reset and a role=button link, and the search with an input button and a reset, whose resets have data-states=focus."
+  },
+  {
+    "id": "group-nested-focused-button-raised",
+    "module": "components/group",
+    "kind": "style",
+    "selector": ":is([role=group], [role=search]) :is(button, [type=submit], [type=reset], [type=button], [role=button]):focus:not(:is([role=group], [role=search]) > *)",
+    "pseudo": "",
+    "property": "/^(position|z-index|top|right|bottom|left|inset-(block|inline)-(start|end))$/",
+    "reference": "/^(static|auto)$/",
+    "femto": "/^(relative|2|0px)$/",
+    "where": {
+      "pages": [
+        "components-group.html"
+      ],
+      "states": [
+        "focus"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Follows from group-focused-button-own-ring: the group's own items are positioned and raised to z-index 2 while they have focus, but a button inside an item, such as the role=button summary of a dropdown, was not, so the next item covered its ring on that side. femto gives such a button position: relative and z-index: 2 while it has focus. It raises the button and not the item around it, because a z-index on a dropdown would hold its menu, at z-index 99, inside it. The rule is in :where(), so a button that a page positions itself keeps its position.",
+    "notes": "Fixture: the summary of #dropdown-group in components-group.html. Measured outside the harness in Chrome 161 and Firefox 163: the two pixels right of a focused dropdown summary between two buttons go from rgb(1, 114, 173), the next button's fill, to the ring's color, as on the other three sides; the same before a search input and before an aria-invalid field, which is at z-index 1. With the dropdown open, its menu item is still hit at its center and a click outside still closes it. The inset longhands resolve to 0px because the button is positioned."
   }
 ]

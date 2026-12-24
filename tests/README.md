@@ -502,7 +502,9 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   on the button, in the color it has outside a group, and leaves the group and its fields as at
   rest. A reset input counts as a button here, where 2.1.1 treated it as a field, with a 1px line
   around the group and around its other buttons (fixtures: the focused buttons of every page with a
-  group).
+  group). `group-nested-focused-button-raised`, limited to `components-group.html`: a focused button
+  inside an item, such as a dropdown's summary, is raised above the next item as the items
+  themselves are, so its ring shows on every side (fixture: `#dropdown-group`).
 - `options-no-transitions.json`: six entries limited to the `option-no-transitions` preset. 2.1.1
   builds that option by compiling the gated `transition` declarations, the modal animations and the
   tooltip slides out; an appended file can only reset them, so `options/no-transitions.css` sets

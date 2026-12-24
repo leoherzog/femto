@@ -1984,6 +1984,10 @@ label > details.dropdown {
 :is([role=search], [role=group]) [role=button]:focus {
   box-shadow: var(--femto-group-box-shadow-focus-with-button);
 }
+:where(:is([role=search], [role=group]) :is(button, [type=submit], [type=reset], [type=button], [role=button]):focus) {
+  z-index: 2;
+  position: relative;
+}
 [role=search] > :where([role=search] > *):nth-child(1 of :where(:not([hidden], input[type=hidden]))) {
   border-start-start-radius: 5rem;
   border-end-start-radius: 5rem;

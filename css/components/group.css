@@ -1,9 +1,10 @@
 /*
  * Group: [role=group] and [role=search] as one inline row of buttons, inputs and selects with
- * shared borders and only the outer corners rounded. A focused button draws its own ring, and a
- * focused field draws one around the whole group, through :has(). An outline button lets the border
- * it overlaps show through, so it overlaps by the border width rounded down to whole pixels from
- * 1px up, as browsers draw it at 1x and 2x. [role=search] rounds its outer corners into a pill.
+ * shared borders and only the outer corners rounded. A focused button draws its own ring, above the
+ * next item also when it is nested, such as a dropdown's summary, and a focused field draws one
+ * around the whole group, through :has(). An outline button lets the border it overlaps show
+ * through, so it overlaps by the border width rounded down to whole pixels from 1px up, as browsers
+ * draw it at 1x and 2x. [role=search] rounds its outer corners into a pill.
  */
 [role=search],
 [role=group] {
@@ -85,6 +86,10 @@
 :is([role=search], [role=group]) [type=button]:focus,
 :is([role=search], [role=group]) [role=button]:focus {
   box-shadow: var(--femto-group-box-shadow-focus-with-button);
+}
+:where(:is([role=search], [role=group]) :is(button, [type=submit], [type=reset], [type=button], [role=button]):focus) {
+  z-index: 2;
+  position: relative;
 }
 
 [role=search] > :where([role=search] > *):nth-child(1 of :where(:not([hidden], input[type=hidden]))) {
