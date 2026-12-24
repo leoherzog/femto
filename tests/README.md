@@ -1199,8 +1199,18 @@ Selenium 4.52.0. `full --browsers chrome` with Chrome Beta 161.0.8219.4 passed: 
 states), 0 unregistered, 0 harness errors, 612 s. `full --browsers firefox` with Firefox 163.0
 passed: 2,145 cells (9,023 states), 0 unregistered, 0 harness errors, 498 s; the two ran at the same
 time. The selftest passed all 24 controls in both, and the `compare` rows gave the results in the
-table above. Safari has not run on these changes: its last passes are those of 2026-12-15, and
-`safari.py` has to run before the next release.
+table above.
+
+Everything ran again that evening, with Safari 27.3.1. At `46892a81`, `full --browsers chrome` (632 s)
+and `full --browsers firefox` (533 s) passed with the same counts, as did the selftest in both and
+the `compare` rows. `safari.py` ran all 2,145 cells on a light OS (7,249 states, 996 s) and on a dark
+one (5,459 states, 749 s), and its selftest passed all 24 controls. Both passes had 0 harness errors
+but failed on one unregistered difference, `grid-auto-flow` on the modal header that `968d22e2` made
+a grid: 2,887 records on the light OS and 2,123 on the dark one, and nothing else. That is now
+`modal-header-close-grid-flow-safari`. With it, at `4666f05d`, `safari.py` passed on the five pages
+that have such a header: 729 cells on each OS (2,722 and 2,480 states), 0 unregistered, 0 harness
+errors, 324 s and 268 s, with the entry matching exactly those records. No CSS changed between the
+two commits.
 
 `coverage --css /css/femto.css --entry default` reports 715 selectors over 43 pages (64 loads), 0
 dynamic rules without `data-states`, and seven selectors that match nothing. One never can (see
@@ -1235,9 +1245,9 @@ Known limits). The other six do match fixtures, but the report rewrites their `:
   difference, Firefox losing 2.1.1's `:-moz-ui-invalid { box-shadow: none }`, is
   `firefox-user-invalid-focus-ring-restored`; runs without that page list the entry as unused.
   Safari has not run the form yet; its validation may show a bubble.
-- No state clicks a modal dialog's overlay. That a click outside a `closedby="any"` dialog closes it
-  was probed with standalone pages in Chrome 161 and Firefox 163 only. Safari supports `closedby`
-  since 27.3, so the next Safari pass should include that click, and one inside the card, by hand.
+- No state clicks a modal dialog's overlay. That a click outside a `closedby="any"` dialog closes it,
+  and one inside its card does not, was probed with standalone pages in Chrome 161, Firefox 163 and
+  Safari 27.3.1 only.
 - Hover and press land on an element's centre. A full-width file input's centre is its "No file
   chosen" text, so the `::file-selector-button` hover and active rules are compared as text only.
   Firefox does not apply user-action states to `::file-selector-button` under automation at all.
