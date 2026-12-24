@@ -94,6 +94,9 @@ KEPT_PREFIXED_PROPERTIES = {
     "-webkit-appearance",
     # Link only (content/link.css): before 26.2, Safari's text-decoration sets only the line.
     "-webkit-text-decoration",
+    # Loading only (components/loading.css): hides a busy button's label and leaves currentColor to
+    # the spinner. It has no unprefixed form.
+    "-webkit-text-fill-color",
 }
 COLOR_FUNCTION = re.compile(
     r"(?<![\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|contrast-color)\(", re.I
