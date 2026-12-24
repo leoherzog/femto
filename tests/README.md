@@ -690,7 +690,8 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   ever did. A modal dialog with a `closedby` attribute and an `<article>` child is now the size of
   that card, and its `::backdrop` takes the overlay's color, blur, animation and scroll containment,
   so it looks as it did (fixture: `#closedby`). The clicks, the animations, reduced motion, forced
-  colors and changing `closedby` while open were probed outside the harness.
+  colors, changing `closedby` while open and author rules that size or place the card were probed
+  outside the harness.
 - `components-accordion.json`: `accordion-summary-flow-root`, on every summary. 2.1.1 floats the
   chevron at the end of the summary's last line but leaves the summary a list item, which does not
   contain floats, so a chevron that wraps below a full last line hung out of the summary, half
@@ -1223,6 +1224,9 @@ Known limits). The other six do match fixtures, but the report rewrites their `:
   difference, Firefox losing 2.1.1's `:-moz-ui-invalid { box-shadow: none }`, is
   `firefox-user-invalid-focus-ring-restored`; runs without that page list the entry as unused.
   Safari has not run the form yet; its validation may show a bubble.
+- No state clicks a modal dialog's overlay. That a click outside a `closedby="any"` dialog closes it
+  was probed with standalone pages in Chrome 161 and Firefox 163 only. Safari supports `closedby`
+  since 27.3, so the next Safari pass should include that click, and one inside the card, by hand.
 - Hover and press land on an element's centre. A full-width file input's centre is its "No file
   chosen" text, so the `::file-selector-button` hover and active rules are compared as text only.
   Firefox does not apply user-action states to `::file-selector-button` under automation at all.
