@@ -683,6 +683,9 @@ into natural fixes, dropped hacks, new tokens, option mechanisms and browser lim
   tracks, the control and the title in grid placement, the title column ends at the control's
   spacing, and the grid items' minimum sizes compute to `auto` (fixtures: every modal header of the
   three modal pages in ltr and rtl, and the kitchen sink's closed dialogs).
+  `modal-header-close-grid-flow-safari`: Safari reports `grid-auto-flow` as `normal` on a box that
+  is not a grid and as `row` on one that is, so that header changes in it too; Chrome and Firefox
+  report `row` on both, and nothing is placed differently.
   `modal-closedby-dialog-box`, with `modal-closedby-dialog-overlay-cleared`,
   `modal-closedby-backdrop-overlay-light`, `-dark` and `-blur`, `modal-closedby-backdrop-scroll` and
   `modal-closedby-card-margin`, limited to `components-modal-show.html`: 2.1.1's dialog fills the

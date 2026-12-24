@@ -204,6 +204,24 @@
     "notes": "Fixture: every header of components-modal.html, components-modal-show.html and classes-modal.html, and of the closed dialogs in kitchen-sink.html, ltr and rtl. Measured in Chromium at 1280px against tests/reference/femto.css: every control's center moved from 10px above its h2's first line to 0.1px from it, header heights unchanged (68px, and 98px for the header with a subtitle), and the control on the left in rtl. Not yet run in the harness."
   },
   {
+    "id": "modal-header-close-grid-flow-safari",
+    "module": "components/modal",
+    "kind": "style",
+    "selector": "dialog > article > header:has(> :is(.close, a[rel=prev], button[rel=prev]))",
+    "pseudo": "",
+    "property": "grid-auto-flow",
+    "reference": "normal",
+    "femto": "row",
+    "where": {
+      "browsers": [
+        "safari"
+      ]
+    },
+    "category": "natural-fix",
+    "reason": "Safari reports grid-auto-flow as normal on a box that is not a grid and as row on one that is, so the header of modal-header-close-grid changes in it too. Chrome and Firefox report row on both. femto does not set the property, and nothing is placed differently.",
+    "notes": "Fixture as for modal-header-close-grid. First seen in the Safari 27.3.1 passes of 2026-12-23, the first since that header became a grid. A probe page in Safari 27.3.1 reports normal on a block and row on a grid, also on a grid that sets normal."
+  },
+  {
     "id": "modal-header-close-cell",
     "module": "components/modal",
     "kind": "style",
